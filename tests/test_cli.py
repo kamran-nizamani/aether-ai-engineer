@@ -1,0 +1,60 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+from aether.__main__ import plan
+
+
+class TriageTest(unittest.TestCase):
+    def test_entrypoint(self):
+        result = subprocess.run([sys.executable, '-m', 'aether', 'examples/sample',
+                                 '--issue', 'shipping total rounds weight price'],
+                                check=True, capture_output=True, text=True)
+        data = json.loads(result.stdout)
+        self.assertEqual(data['status'], 'review')
+        self.assertEqual(data['evidence'][0]['symbol'], 'shipping_total')
+        self.assertEqual(data['evidence'][0]['path'], 'shipping.py')
+        self.assertEqual(data['evidence'][0]['end_line'], 3)
+        self.assertFalse(data['tests_executed'])
+
+    def test_snapshot_changes_and_unknown_abstains(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            f = root / 'item.py'
+            f.write_text('def total():\n    return 1\n')
+            a = plan(root, 'galaxy telescope')
+            self.assertEqual(a['status'], 'insufficient_evidence')
+            f.write_text('def total():\n    return 2\n')
+            self.assertNotEqual(a['snapshot_sha256'], plan(root, 'total')['snapshot_sha256'])
+
+    def test_never_imports_repository_code_or_reads_linked_files(self):
+        with TemporaryDirectory() as directory:
+            base = Path(directory)
+            root = base / 'source'
+            root.mkdir()
+            (base / 'external.py').write_text('def forbidden_token(): pass\n')
+            (root / 'link.py').symlink_to(base / 'external.py')
+            (root / 'item.py').write_text('raise RuntimeError("not for execution")\ndef total(): pass\n')
+            self.assertEqual(plan(root, 'forbidden token')['evidence'], [])
+            self.assertEqual(plan(root, 'total')['evidence'][0]['symbol'], 'total')
+
+    def test_bad_syntax_keeps_lexical_evidence(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'broken.py').write_text('invoice total ???')
+            data = plan(root, 'invoice total')
+            self.assertEqual(data['evidence'][0]['start_line'], 1)
+            self.assertIsNone(data['evidence'][0]['symbol'])
+
+    def test_invalid_limit_uses_cli_error(self):
+        result = subprocess.run([sys.executable, '-m', 'aether', 'examples/sample',
+                                 '--issue', 'shipping', '--limit', '0'],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+
+
+if __name__ == '__main__':
+    unittest.main()
