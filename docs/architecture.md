@@ -9,3 +9,12 @@ cannot prove a bug exists. Missing evidence produces an explicit abstention.
 Future gates: evaluate on independent labeled cases, add a reviewed model adapter,
 then consider read-only GitHub integration. Patch proposals, isolated tests, and
 human-approved PR publishing are separate phases.
+
+## Selective evidence (opt-in)
+
+Count how many files contain each query term. The selective path requires two
+query terms that each occur in at most 10% of files (rounded down, at least one
+file) to appear together in the cited line or ranked AST symbol name. It removes
+candidates that miss this check before selecting the top results. A run with no
+remaining evidence explains whether no source matched or no specific anchor was
+found. This is a deterministic cutoff, not calibrated confidence.

@@ -16,3 +16,7 @@ against lexical search alone. See [architecture](docs/architecture.md),
 [security](SECURITY.md) and [contributing](CONTRIBUTING.md).
 
 See the [held-out source retrieval evaluation](docs/held-out-evaluation.md) for pinned public cases and limitations.
+
+The experimental `--selective` option asks for fewer, more specific evidence suggestions. It may
+abstain on real issues described without a distinctive source phrase. The
+default ranking is unchanged; see the evaluation before choosing a mode.

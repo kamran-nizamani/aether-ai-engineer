@@ -52,12 +52,19 @@ def snapshot(root):
     return sorted(files)
 
 
-def plan(root, issue, mode='hybrid', limit=5):
+def has_specific_anchor(query, frequencies, file_count, anchor):
+    '''Require two locally rare query terms together in the cited anchor.'''
+    rare_limit = max(1, file_count // 10)
+    return sum(0 < frequencies[t] <= rare_limit for t in query & terms(anchor)) >= 2
+
+
+def plan(root, issue, mode='hybrid', limit=5, *, selective=False):
     query = terms(issue)
     files = snapshot(root)
     index = [(path, source, terms(source) | terms(path)) for path, source, _ in files]
     frequencies = Counter(term for _, _, words in index for term in words & query)
     ranked = []
+    filtered_count = 0
     for path, source, words in index:
         matches = words & query
         if not matches:
@@ -84,12 +91,16 @@ def plan(root, issue, mode='hybrid', limit=5):
             if candidates:
                 bonus, _, node = max(candidates, key=lambda c: (c[0], c[1]))
                 line, end, symbol = node.lineno, node.end_lineno, node.name
+        anchor = symbol if symbol else lines[line - 1]
+        if selective and not has_specific_anchor(query, frequencies, len(files), anchor):
+            filtered_count += 1
+            continue
         score = sum(1 / frequencies[t] for t in matches) + 2 * bonus
         ranked.append((score, {'path': path, 'start_line': line, 'end_line': end,
                                'symbol': symbol, 'matched_terms': sorted(matches)}))
     evidence = [item for _, item in sorted(ranked, key=lambda row: (-row[0], row[1]['path']))[:limit]]
     manifest = json.dumps([(path, digest) for path, _, digest in files], separators=(',', ':'))
-    return {
+    result = {
         'snapshot_sha256': hashlib.sha256(manifest.encode()).hexdigest(),
         'mode': mode,
         'status': 'review' if evidence else 'insufficient_evidence',
@@ -99,6 +110,14 @@ def plan(root, issue, mode='hybrid', limit=5):
                           'Run neighboring behavior tests after the fix.'] if evidence else []),
         'tests_executed': False,
     }
+    if selective:
+        result['selection'] = {
+            'policy': 'two_rare_terms_in_anchor',
+            'filtered_candidates': filtered_count,
+            'reason': ('no_specific_anchor' if filtered_count else 'no_matching_source')
+            if not evidence else None,
+        }
+    return result
 
 
 def main(argv=None):
@@ -107,13 +126,15 @@ def main(argv=None):
     parser.add_argument('--issue', required=True)
     parser.add_argument('--mode', choices=['lexical', 'hybrid'], default='hybrid')
     parser.add_argument('--limit', type=int, choices=range(1, 6), default=5)
+    parser.add_argument('--selective', action='store_true',
+                        help='experimental: only surface candidates with a specific source anchor')
     args = parser.parse_args(argv)
     if not args.source.is_dir() or args.source.is_symlink():
         parser.error('source must be a local directory, not a symlink')
     if not args.issue.strip() or len(args.issue) > 16_000:
         parser.error('issue must contain between 1 and 16,000 characters')
     try:
-        result = plan(args.source, args.issue, args.mode, args.limit)
+        result = plan(args.source, args.issue, args.mode, args.limit, selective=args.selective)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2))

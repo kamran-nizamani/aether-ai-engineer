@@ -1,0 +1,270 @@
+{
+  "lexical": {
+    "review_coverage": 10,
+    "top_5": 7,
+    "false_reviews": 5,
+    "positive_cases": 10,
+    "negative_cases": 6,
+    "positives": [
+      {
+        "id": "pallets__flask-4045",
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "pallets__flask-4992",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "psf__requests-2317",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "psf__requests-3362",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "psf__requests-863",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "pytest-dev__pytest-11143",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "pytest-dev__pytest-5221",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "pytest-dev__pytest-5413",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "pytest-dev__pytest-7168",
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "pytest-dev__pytest-9359",
+        "review": true,
+        "top5": false
+      }
+    ],
+    "negatives": {
+      "negative-flask-document": true,
+      "negative-flask-audio": false,
+      "negative-requests-calendar": true,
+      "negative-requests-chess": true,
+      "negative-pytest-image": true,
+      "negative-pytest-invoice": true
+    }
+  },
+  "lexical+selective": {
+    "review_coverage": 2,
+    "top_5": 1,
+    "false_reviews": 0,
+    "positive_cases": 10,
+    "negative_cases": 6,
+    "positives": [
+      {
+        "id": "pallets__flask-4045",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "pallets__flask-4992",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "psf__requests-2317",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "psf__requests-3362",
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "psf__requests-863",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "pytest-dev__pytest-11143",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "pytest-dev__pytest-5221",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "pytest-dev__pytest-5413",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "pytest-dev__pytest-7168",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "pytest-dev__pytest-9359",
+        "review": false,
+        "top5": false
+      }
+    ],
+    "negatives": {
+      "negative-flask-document": false,
+      "negative-flask-audio": false,
+      "negative-requests-calendar": false,
+      "negative-requests-chess": false,
+      "negative-pytest-image": false,
+      "negative-pytest-invoice": false
+    }
+  },
+  "hybrid": {
+    "review_coverage": 10,
+    "top_5": 7,
+    "false_reviews": 5,
+    "positive_cases": 10,
+    "negative_cases": 6,
+    "positives": [
+      {
+        "id": "pallets__flask-4045",
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "pallets__flask-4992",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "psf__requests-2317",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "psf__requests-3362",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "psf__requests-863",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "pytest-dev__pytest-11143",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "pytest-dev__pytest-5221",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "pytest-dev__pytest-5413",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "pytest-dev__pytest-7168",
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "pytest-dev__pytest-9359",
+        "review": true,
+        "top5": false
+      }
+    ],
+    "negatives": {
+      "negative-flask-document": true,
+      "negative-flask-audio": false,
+      "negative-requests-calendar": true,
+      "negative-requests-chess": true,
+      "negative-pytest-image": true,
+      "negative-pytest-invoice": true
+    }
+  },
+  "hybrid+selective": {
+    "review_coverage": 0,
+    "top_5": 0,
+    "false_reviews": 0,
+    "positive_cases": 10,
+    "negative_cases": 6,
+    "positives": [
+      {
+        "id": "pallets__flask-4045",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "pallets__flask-4992",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "psf__requests-2317",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "psf__requests-3362",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "psf__requests-863",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "pytest-dev__pytest-11143",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "pytest-dev__pytest-5221",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "pytest-dev__pytest-5413",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "pytest-dev__pytest-7168",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "pytest-dev__pytest-9359",
+        "review": false,
+        "top5": false
+      }
+    ],
+    "negatives": {
+      "negative-flask-document": false,
+      "negative-flask-audio": false,
+      "negative-requests-calendar": false,
+      "negative-requests-chess": false,
+      "negative-pytest-image": false,
+      "negative-pytest-invoice": false
+    }
+  }
+}

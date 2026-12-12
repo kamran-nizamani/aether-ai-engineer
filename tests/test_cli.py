@@ -63,6 +63,25 @@ class TriageTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'size limit'):
                 plan(root, 'total')
 
+    def test_selective_filters_matches_scattered_across_lines(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'code.py').write_text('# invoice\n# fiscal\n')
+            self.assertEqual(plan(root, 'fiscal invoice', 'lexical')['status'], 'review')
+            result = plan(root, 'fiscal invoice', 'lexical', selective=True)
+            self.assertEqual(result['status'], 'insufficient_evidence')
+            self.assertEqual(result['selection']['reason'], 'no_specific_anchor')
+            self.assertEqual(result['selection']['filtered_candidates'], 1)
+
+    def test_selective_cli_honors_specific_symbol_matches(self):
+        result = subprocess.run([sys.executable, '-m', 'aether', 'examples/sample',
+                                 '--issue', 'shipping total rounds weight price', '--selective'],
+                                check=True, capture_output=True, text=True)
+        data = json.loads(result.stdout)
+        self.assertEqual(data['status'], 'review')
+        self.assertEqual(data['evidence'][0]['symbol'], 'shipping_total')
+        self.assertIsNone(data['selection']['reason'])
+
     def test_invalid_limit_uses_cli_error(self):
         result = subprocess.run([sys.executable, '-m', 'aether', 'examples/sample',
                                  '--issue', 'shipping', '--limit', '0'],

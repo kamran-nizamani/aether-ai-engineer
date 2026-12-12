@@ -1,0 +1,242 @@
+{
+  "lexical": {
+    "review_coverage": 10,
+    "top_5": 9,
+    "false_reviews": 0,
+    "positive_cases": 10,
+    "negative_cases": 0,
+    "positives": [
+      {
+        "id": "astropy__astropy-12907",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "astropy__astropy-14182",
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "astropy__astropy-14365",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "astropy__astropy-14995",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "astropy__astropy-7746",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "sphinx-doc__sphinx-10325",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "sphinx-doc__sphinx-10451",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "sphinx-doc__sphinx-11445",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "sphinx-doc__sphinx-7686",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "sphinx-doc__sphinx-7738",
+        "review": true,
+        "top5": true
+      }
+    ],
+    "negatives": {}
+  },
+  "lexical+selective": {
+    "review_coverage": 6,
+    "top_5": 4,
+    "false_reviews": 0,
+    "positive_cases": 10,
+    "negative_cases": 0,
+    "positives": [
+      {
+        "id": "astropy__astropy-12907",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "astropy__astropy-14182",
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "astropy__astropy-14365",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "astropy__astropy-14995",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "astropy__astropy-7746",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "sphinx-doc__sphinx-10325",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "sphinx-doc__sphinx-10451",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "sphinx-doc__sphinx-11445",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "sphinx-doc__sphinx-7686",
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "sphinx-doc__sphinx-7738",
+        "review": false,
+        "top5": false
+      }
+    ],
+    "negatives": {}
+  },
+  "hybrid": {
+    "review_coverage": 10,
+    "top_5": 8,
+    "false_reviews": 0,
+    "positive_cases": 10,
+    "negative_cases": 0,
+    "positives": [
+      {
+        "id": "astropy__astropy-12907",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "astropy__astropy-14182",
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "astropy__astropy-14365",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "astropy__astropy-14995",
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "astropy__astropy-7746",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "sphinx-doc__sphinx-10325",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "sphinx-doc__sphinx-10451",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "sphinx-doc__sphinx-11445",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "sphinx-doc__sphinx-7686",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "sphinx-doc__sphinx-7738",
+        "review": true,
+        "top5": true
+      }
+    ],
+    "negatives": {}
+  },
+  "hybrid+selective": {
+    "review_coverage": 4,
+    "top_5": 2,
+    "false_reviews": 0,
+    "positive_cases": 10,
+    "negative_cases": 0,
+    "positives": [
+      {
+        "id": "astropy__astropy-12907",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "astropy__astropy-14182",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "astropy__astropy-14365",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "astropy__astropy-14995",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "astropy__astropy-7746",
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "sphinx-doc__sphinx-10325",
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "sphinx-doc__sphinx-10451",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "sphinx-doc__sphinx-11445",
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "sphinx-doc__sphinx-7686",
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "sphinx-doc__sphinx-7738",
+        "review": false,
+        "top5": false
+      }
+    ],
+    "negatives": {}
+  }
+}
