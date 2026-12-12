@@ -1,0 +1,33 @@
+# Held-out source retrieval evaluation
+
+Ten fixed cases from [SWE-bench Lite](https://huggingface.co/datasets/princeton-nlp/SWE-bench_Lite):
+five Astropy and five Sphinx cases not used for the initial synthetic baseline.
+Queries are the first line of each public issue narrative. Gold targets are Python
+files touched by the reference patch that existed in the pre-fix source package.
+The evaluator never inputs the patch into ranking, imports target code, or runs
+target tests. It checks if at least one gold file appears in the first 1 or 5
+results and whether returned line ranges exist.
+
+Original main at `d00af62` rejected all ten full package snapshots because each
+contained Python files larger than 128,000 bytes. This branch raises the per-file
+limit to 384,000 bytes and adds a 32 MiB total limit; ranking is unchanged.
+
+| Mode | Top 1 | Top 5 | Valid ranges |
+| --- | ---: | ---: | ---: |
+| Lexical | 4/10 | 9/10 | 50/50 |
+| Lexical + AST | 6/10 | 8/10 | 50/50 |
+
+AST helps first place here but loses one top-five match. Do not change the default
+based on this small convenience sample. Next compare rankings on independent
+repositories and add meaningful no-match cases before trusting abstention.
+Valid ranges do not show that the cited lines explain the defect. These are file
+retrieval scores, not all-files recall, a repair score, or a SWE-bench solve rate.
+
+## Reproduce
+
+Use the manifest in `evaluation/real_issues.json` to retrieve each public repo's
+pinned revision as source only. Place the contents of its named Python package
+under `SNAPSHOTS/<id>/` (e.g. paths start with `modeling/`, not `astropy/`).
+Retain the package's Python tests and modules, and do not install or execute it.
+Then run `python evaluation/evaluate.py SNAPSHOTS` with Python 3.12. Per-case
+results and source fingerprints are recorded in `evaluation/results.json`.

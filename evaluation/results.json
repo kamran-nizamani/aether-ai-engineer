@@ -1,0 +1,322 @@
+{
+  "lexical": {
+    "cases": 10,
+    "errors": 0,
+    "top_1": 4,
+    "top_5": 9,
+    "valid_ranges": 50,
+    "evidence": 50,
+    "details": [
+      {
+        "id": "astropy__astropy-12907",
+        "top_1": false,
+        "top_5": true,
+        "evidence": 5,
+        "valid_ranges": 5,
+        "returned": [
+          "modeling/core.py",
+          "modeling/separable.py",
+          "modeling/tests/test_core.py",
+          "modeling/tests/test_separable.py",
+          "modeling/tests/test_models.py"
+        ],
+        "snapshot_sha256": "e4556d04747f9beb12498884fa8c81aa26dcba451827595b5f19e8a76518c11d"
+      },
+      {
+        "id": "astropy__astropy-14182",
+        "top_1": false,
+        "top_5": false,
+        "evidence": 5,
+        "valid_ranges": 5,
+        "returned": [
+          "io/ascii/tests/test_fixedwidth.py",
+          "io/ascii/qdp.py",
+          "io/fits/fitsrec.py",
+          "io/fits/hdu/image.py",
+          "units/quantity.py"
+        ],
+        "snapshot_sha256": "c9e0a75a520d0cfaa0b89c1c282dbf63a989879c86260008f62e2ce87260e005"
+      },
+      {
+        "id": "astropy__astropy-14365",
+        "top_1": true,
+        "top_5": true,
+        "evidence": 5,
+        "valid_ranges": 5,
+        "returned": [
+          "io/ascii/qdp.py",
+          "io/ascii/latex.py",
+          "tests/command.py",
+          "io/ascii/tests/test_write.py",
+          "io/ascii/tests/test_qdp.py"
+        ],
+        "snapshot_sha256": "19244da1a4b67c05968debc5ea5da50c3f3dd22a6a0170ccfa8b141fadc289f5"
+      },
+      {
+        "id": "astropy__astropy-14995",
+        "top_1": false,
+        "top_5": true,
+        "evidence": 5,
+        "valid_ranges": 5,
+        "returned": [
+          "utils/data.py",
+          "utils/compat/optional_deps.py",
+          "nddata/nduncertainty.py",
+          "nddata/mixins/ndarithmetic.py",
+          "units/tests/test_quantity.py"
+        ],
+        "snapshot_sha256": "462c16013cb4d6b9e7bad5ca57716378b61dff33183c3d8ffbbb583f3fc5130f"
+      },
+      {
+        "id": "astropy__astropy-7746",
+        "top_1": false,
+        "top_5": true,
+        "evidence": 5,
+        "valid_ranges": 5,
+        "returned": [
+          "coordinates/sky_coordinate.py",
+          "wcs/wcs.py",
+          "extern/configobj/configobj.py",
+          "coordinates/tests/test_sky_coord.py",
+          "nddata/decorators.py"
+        ],
+        "snapshot_sha256": "8cb060daac121c49eafbd41d53224be7964159c48e4af6bf467f17255e68506f"
+      },
+      {
+        "id": "sphinx-doc__sphinx-10325",
+        "top_1": true,
+        "top_5": true,
+        "evidence": 5,
+        "valid_ranges": 5,
+        "returned": [
+          "ext/autodoc/__init__.py",
+          "ext/napoleon/__init__.py",
+          "ext/napoleon/docstring.py",
+          "ext/apidoc.py",
+          "ext/autodoc/directive.py"
+        ],
+        "snapshot_sha256": "e3531ed13ee2b998b54ec02efab992420702282637b31e7fe061e32605e52f2b"
+      },
+      {
+        "id": "sphinx-doc__sphinx-10451",
+        "top_1": false,
+        "top_5": true,
+        "evidence": 5,
+        "valid_ranges": 5,
+        "returned": [
+          "ext/autodoc/__init__.py",
+          "ext/autodoc/typehints.py",
+          "ext/autosummary/__init__.py",
+          "util/inspect.py",
+          "domains/python.py"
+        ],
+        "snapshot_sha256": "18076d8b9b39a409bad64583627d49000df395721d009593e401d5314e97f5cb"
+      },
+      {
+        "id": "sphinx-doc__sphinx-11445",
+        "top_1": true,
+        "top_5": true,
+        "evidence": 5,
+        "valid_ranges": 5,
+        "returned": [
+          "util/rst.py",
+          "ext/autodoc/__init__.py",
+          "writers/texinfo.py",
+          "ext/apidoc.py",
+          "transforms/post_transforms/code.py"
+        ],
+        "snapshot_sha256": "40dfd226b7f023c35aa3880528803c9172c78a493cd183956cc8bbd716f311bf"
+      },
+      {
+        "id": "sphinx-doc__sphinx-7686",
+        "top_1": true,
+        "top_5": true,
+        "evidence": 5,
+        "valid_ranges": 5,
+        "returned": [
+          "ext/autosummary/generate.py",
+          "ext/autosummary/__init__.py",
+          "util/compat.py",
+          "ext/autodoc/__init__.py",
+          "ext/autodoc/directive.py"
+        ],
+        "snapshot_sha256": "1d556367d7037d893032b1a1ca6485c4fd2fa0f021d52f55c9042c2e14b0be5b"
+      },
+      {
+        "id": "sphinx-doc__sphinx-7738",
+        "top_1": false,
+        "top_5": true,
+        "evidence": 5,
+        "valid_ranges": 5,
+        "returned": [
+          "ext/coverage.py",
+          "ext/napoleon/__init__.py",
+          "ext/napoleon/docstring.py",
+          "builders/html/__init__.py",
+          "cmd/quickstart.py"
+        ],
+        "snapshot_sha256": "11e9d317907e5ca2095a80716630581abb5ebf874309c0b86be434c91f41281d"
+      }
+    ]
+  },
+  "hybrid": {
+    "cases": 10,
+    "errors": 0,
+    "top_1": 6,
+    "top_5": 8,
+    "valid_ranges": 50,
+    "evidence": 50,
+    "details": [
+      {
+        "id": "astropy__astropy-12907",
+        "top_1": false,
+        "top_5": true,
+        "evidence": 5,
+        "valid_ranges": 5,
+        "returned": [
+          "modeling/core.py",
+          "modeling/separable.py",
+          "modeling/tests/test_models.py",
+          "modeling/tests/test_core.py",
+          "modeling/tests/test_separable.py"
+        ],
+        "snapshot_sha256": "e4556d04747f9beb12498884fa8c81aa26dcba451827595b5f19e8a76518c11d"
+      },
+      {
+        "id": "astropy__astropy-14182",
+        "top_1": false,
+        "top_5": false,
+        "evidence": 5,
+        "valid_ranges": 5,
+        "returned": [
+          "io/ascii/tests/test_fixedwidth.py",
+          "io/fits/tests/test_table.py",
+          "utils/data.py",
+          "io/fits/hdu/image.py",
+          "modeling/fitting.py"
+        ],
+        "snapshot_sha256": "c9e0a75a520d0cfaa0b89c1c282dbf63a989879c86260008f62e2ce87260e005"
+      },
+      {
+        "id": "astropy__astropy-14365",
+        "top_1": true,
+        "top_5": true,
+        "evidence": 5,
+        "valid_ranges": 5,
+        "returned": [
+          "io/ascii/qdp.py",
+          "tests/command.py",
+          "io/ascii/tests/test_qdp.py",
+          "io/ascii/latex.py",
+          "io/ascii/tests/test_write.py"
+        ],
+        "snapshot_sha256": "19244da1a4b67c05968debc5ea5da50c3f3dd22a6a0170ccfa8b141fadc289f5"
+      },
+      {
+        "id": "astropy__astropy-14995",
+        "top_1": false,
+        "top_5": false,
+        "evidence": 5,
+        "valid_ranges": 5,
+        "returned": [
+          "utils/data.py",
+          "utils/compat/optional_deps.py",
+          "nddata/nduncertainty.py",
+          "nddata/tests/test_ccddata.py",
+          "units/tests/test_quantity.py"
+        ],
+        "snapshot_sha256": "462c16013cb4d6b9e7bad5ca57716378b61dff33183c3d8ffbbb583f3fc5130f"
+      },
+      {
+        "id": "astropy__astropy-7746",
+        "top_1": true,
+        "top_5": true,
+        "evidence": 5,
+        "valid_ranges": 5,
+        "returned": [
+          "wcs/wcs.py",
+          "wcs/tests/test_wcs.py",
+          "coordinates/tests/test_sky_coord.py",
+          "nddata/mixins/ndarithmetic.py",
+          "coordinates/sky_coordinate.py"
+        ],
+        "snapshot_sha256": "8cb060daac121c49eafbd41d53224be7964159c48e4af6bf467f17255e68506f"
+      },
+      {
+        "id": "sphinx-doc__sphinx-10325",
+        "top_1": true,
+        "top_5": true,
+        "evidence": 5,
+        "valid_ranges": 5,
+        "returned": [
+          "ext/autodoc/__init__.py",
+          "ext/autosummary/generate.py",
+          "ext/autodoc/importer.py",
+          "ext/napoleon/__init__.py",
+          "ext/napoleon/docstring.py"
+        ],
+        "snapshot_sha256": "e3531ed13ee2b998b54ec02efab992420702282637b31e7fe061e32605e52f2b"
+      },
+      {
+        "id": "sphinx-doc__sphinx-10451",
+        "top_1": true,
+        "top_5": true,
+        "evidence": 5,
+        "valid_ranges": 5,
+        "returned": [
+          "ext/autodoc/typehints.py",
+          "ext/autodoc/__init__.py",
+          "builders/_epub_base.py",
+          "ext/autosummary/__init__.py",
+          "util/inspect.py"
+        ],
+        "snapshot_sha256": "18076d8b9b39a409bad64583627d49000df395721d009593e401d5314e97f5cb"
+      },
+      {
+        "id": "sphinx-doc__sphinx-11445",
+        "top_1": true,
+        "top_5": true,
+        "evidence": 5,
+        "valid_ranges": 5,
+        "returned": [
+          "util/rst.py",
+          "ext/autodoc/__init__.py",
+          "writers/texinfo.py",
+          "ext/apidoc.py",
+          "writers/latex.py"
+        ],
+        "snapshot_sha256": "40dfd226b7f023c35aa3880528803c9172c78a493cd183956cc8bbd716f311bf"
+      },
+      {
+        "id": "sphinx-doc__sphinx-7686",
+        "top_1": true,
+        "top_5": true,
+        "evidence": 5,
+        "valid_ranges": 5,
+        "returned": [
+          "ext/autosummary/generate.py",
+          "ext/autosummary/__init__.py",
+          "util/compat.py",
+          "ext/autodoc/__init__.py",
+          "ext/autodoc/importer.py"
+        ],
+        "snapshot_sha256": "1d556367d7037d893032b1a1ca6485c4fd2fa0f021d52f55c9042c2e14b0be5b"
+      },
+      {
+        "id": "sphinx-doc__sphinx-7738",
+        "top_1": false,
+        "top_5": true,
+        "evidence": 5,
+        "valid_ranges": 5,
+        "returned": [
+          "domains/c.py",
+          "domains/cpp.py",
+          "ext/napoleon/docstring.py",
+          "ext/coverage.py",
+          "ext/napoleon/__init__.py"
+        ],
+        "snapshot_sha256": "11e9d317907e5ca2095a80716630581abb5ebf874309c0b86be434c91f41281d"
+      }
+    ]
+  }
+}

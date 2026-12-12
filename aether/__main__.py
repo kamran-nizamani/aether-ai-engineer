@@ -12,7 +12,8 @@ from collections import Counter
 
 SKIP = {'.git', '.venv', '__pycache__', 'node_modules', 'build', 'dist'}
 STOP = set('a an and are as at be by can for from have i in is it of on or should the to was when will with'.split())
-MAX_FILES, MAX_BYTES = 1000, 128_000
+MAX_FILES, MAX_BYTES = 1000, 384_000
+MAX_SNAPSHOT_BYTES = 32 * 1024 * 1024
 
 
 def terms(text):
@@ -23,6 +24,7 @@ def terms(text):
 def snapshot(root):
     """Read regular Python files only. Never import repository modules."""
     files = []
+    total_bytes = 0
     for base, dirs, names in os.walk(root, followlinks=False):
         dirs[:] = sorted(d for d in dirs if not d.startswith('.') and d not in SKIP
                          and not (Path(base) / d).is_symlink())
@@ -38,6 +40,9 @@ def snapshot(root):
                 raw = handle.read(MAX_BYTES + 1)
             if len(raw) > MAX_BYTES:
                 raise ValueError(f'Python file exceeds size limit: {path.relative_to(root)}')
+            total_bytes += len(raw)
+            if total_bytes > MAX_SNAPSHOT_BYTES:
+                raise ValueError("Source snapshot exceeds 32 MiB")
             try:
                 encoding, _ = tokenize.detect_encoding(io.BytesIO(raw).readline)
                 source = raw.decode(encoding)

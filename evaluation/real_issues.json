@@ -1,0 +1,102 @@
+[
+  {
+    "id": "astropy__astropy-12907",
+    "repo": "astropy/astropy",
+    "revision": "d16bfe05a744909de4b27f5875fe0d4ed41ce607",
+    "package": "astropy",
+    "issue": "Modeling's `separability_matrix` does not compute separability correctly for nested CompoundModels",
+    "expected_files": [
+      "modeling/separable.py"
+    ]
+  },
+  {
+    "id": "astropy__astropy-14182",
+    "repo": "astropy/astropy",
+    "revision": "a5917978be39d13cd90b517e1de4e7a539ffaa48",
+    "package": "astropy",
+    "issue": "Please support header rows in RestructuredText output",
+    "expected_files": [
+      "io/ascii/rst.py"
+    ]
+  },
+  {
+    "id": "astropy__astropy-14365",
+    "repo": "astropy/astropy",
+    "revision": "7269fa3e33e8d02485a647da91a5a2a60a06af61",
+    "package": "astropy",
+    "issue": "ascii.qdp Table format assumes QDP commands are upper case",
+    "expected_files": [
+      "io/ascii/qdp.py"
+    ]
+  },
+  {
+    "id": "astropy__astropy-14995",
+    "repo": "astropy/astropy",
+    "revision": "b16c7d12ccbc7b2d20364b89fb44285bcbfede54",
+    "package": "astropy",
+    "issue": "In v5.3, NDDataRef mask propagation fails when one of the operand does not have a mask",
+    "expected_files": [
+      "nddata/mixins/ndarithmetic.py"
+    ]
+  },
+  {
+    "id": "astropy__astropy-7746",
+    "repo": "astropy/astropy",
+    "revision": "d5bd3f68bb6d5ce3a61bdce9883ee750d1afade5",
+    "package": "astropy",
+    "issue": "Issue when passing empty lists/arrays to WCS transformations",
+    "expected_files": [
+      "wcs/wcs.py"
+    ]
+  },
+  {
+    "id": "sphinx-doc__sphinx-10325",
+    "repo": "sphinx-doc/sphinx",
+    "revision": "7bdc11e87c7d86dcc2a087eccb7a7c129a473415",
+    "package": "sphinx",
+    "issue": "inherited-members should support more than one class",
+    "expected_files": [
+      "ext/autodoc/__init__.py"
+    ]
+  },
+  {
+    "id": "sphinx-doc__sphinx-10451",
+    "repo": "sphinx-doc/sphinx",
+    "revision": "195e911f1dab04b8ddeacbe04b7d214aaf81bb0b",
+    "package": "sphinx",
+    "issue": "Fix duplicated *args and **kwargs with autodoc_typehints",
+    "expected_files": [
+      "ext/autodoc/typehints.py"
+    ]
+  },
+  {
+    "id": "sphinx-doc__sphinx-11445",
+    "repo": "sphinx-doc/sphinx",
+    "revision": "71db08c05197545944949d5aa76cd340e7143627",
+    "package": "sphinx",
+    "issue": "Using rst_prolog removes top level headings containing a domain directive",
+    "expected_files": [
+      "util/rst.py"
+    ]
+  },
+  {
+    "id": "sphinx-doc__sphinx-7686",
+    "repo": "sphinx-doc/sphinx",
+    "revision": "752d3285d250bbaf673cff25e83f03f247502021",
+    "package": "sphinx",
+    "issue": "autosummary: The members variable for module template contains imported members",
+    "expected_files": [
+      "ext/autosummary/generate.py"
+    ]
+  },
+  {
+    "id": "sphinx-doc__sphinx-7738",
+    "repo": "sphinx-doc/sphinx",
+    "revision": "c087d717f6ed183dd422359bf91210dc59689d63",
+    "package": "sphinx",
+    "issue": "overescaped trailing underscore on attribute with napoleon",
+    "expected_files": [
+      "ext/napoleon/docstring.py"
+    ]
+  }
+]

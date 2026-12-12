@@ -14,3 +14,5 @@ Each result contains a snapshot hash, source-line evidence, and a review
 checklist or an explicit abstention. Switch to `--mode lexical` to compare
 against lexical search alone. See [architecture](docs/architecture.md),
 [security](SECURITY.md) and [contributing](CONTRIBUTING.md).
+
+See the [held-out source retrieval evaluation](docs/held-out-evaluation.md) for pinned public cases and limitations.

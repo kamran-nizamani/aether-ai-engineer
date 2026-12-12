@@ -4,6 +4,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from aether.__main__ import plan
 
@@ -48,6 +49,19 @@ class TriageTest(unittest.TestCase):
             data = plan(root, 'invoice total')
             self.assertEqual(data['evidence'][0]['start_line'], 1)
             self.assertIsNone(data['evidence'][0]['symbol'])
+
+    def test_larger_valid_source_and_bounded_input(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / 'item.py'
+            source.write_text('# ' + 'a' * 140_000 + '\ndef total(): pass\n')
+            self.assertEqual(plan(root, 'total')['evidence'][0]['symbol'], 'total')
+            with patch('aether.__main__.MAX_SNAPSHOT_BYTES', 100):
+                with self.assertRaisesRegex(ValueError, '32 MiB'):
+                    plan(root, 'total')
+            source.write_text('# ' + 'a' * 385_000)
+            with self.assertRaisesRegex(ValueError, 'size limit'):
+                plan(root, 'total')
 
     def test_invalid_limit_uses_cli_error(self):
         result = subprocess.run([sys.executable, '-m', 'aether', 'examples/sample',
