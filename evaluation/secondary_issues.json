@@ -1,0 +1,102 @@
+[
+  {
+    "id": "pallets__flask-4045",
+    "repo": "pallets/flask",
+    "revision": "d8c37f43724cd9fb0870f77877b7c4c7e38a19e0",
+    "package": "src/flask",
+    "issue": "Raise error when blueprint name contains a dot",
+    "expected_files": [
+      "blueprints.py"
+    ]
+  },
+  {
+    "id": "pallets__flask-4992",
+    "repo": "pallets/flask",
+    "revision": "4c288bc97ea371817199908d0d9b12de9dae327e",
+    "package": "src/flask",
+    "issue": "Add a file mode parameter to flask.Config.from_file()",
+    "expected_files": [
+      "config.py"
+    ]
+  },
+  {
+    "id": "psf__requests-2317",
+    "repo": "psf/requests",
+    "revision": "091991be0da19de9108dbe5e3752917fea3d7fdc",
+    "package": "requests",
+    "issue": "method = builtin_str(method) problem",
+    "expected_files": [
+      "sessions.py"
+    ]
+  },
+  {
+    "id": "psf__requests-3362",
+    "repo": "psf/requests",
+    "revision": "36453b95b13079296776d11b09cab2567ea3e703",
+    "package": "requests",
+    "issue": "Uncertain about content/text vs iter_content(decode_unicode=True/False)",
+    "expected_files": [
+      "utils.py"
+    ]
+  },
+  {
+    "id": "psf__requests-863",
+    "repo": "psf/requests",
+    "revision": "a0df2cbb10419037d11d04352b3175405ab52941",
+    "package": "requests",
+    "issue": "Allow lists in the dict values of the hooks argument",
+    "expected_files": [
+      "models.py"
+    ]
+  },
+  {
+    "id": "pytest-dev__pytest-11143",
+    "repo": "pytest-dev/pytest",
+    "revision": "6995257cf470d2143ad1683824962de4071c0eb7",
+    "package": "src/_pytest",
+    "issue": "Rewrite fails when first expression of file is a number and mistaken as docstring",
+    "expected_files": [
+      "assertion/rewrite.py"
+    ]
+  },
+  {
+    "id": "pytest-dev__pytest-5221",
+    "repo": "pytest-dev/pytest",
+    "revision": "4a2fdce62b73944030cff9b3e52862868ca9584d",
+    "package": "src/_pytest",
+    "issue": "Display fixture scope with `pytest --fixtures`",
+    "expected_files": [
+      "python.py"
+    ]
+  },
+  {
+    "id": "pytest-dev__pytest-5413",
+    "repo": "pytest-dev/pytest",
+    "revision": "450d2646233c670654744d3d24330b69895bb9d2",
+    "package": "src/_pytest",
+    "issue": "str() on the pytest.raises context variable doesn't behave same as normal exception catch",
+    "expected_files": [
+      "_code/code.py"
+    ]
+  },
+  {
+    "id": "pytest-dev__pytest-7168",
+    "repo": "pytest-dev/pytest",
+    "revision": "4787fd64a4ca0dba5528b5651bddd254102fe9f3",
+    "package": "src/_pytest",
+    "issue": "INTERNALERROR when exception in __repr__",
+    "expected_files": [
+      "_io/saferepr.py"
+    ]
+  },
+  {
+    "id": "pytest-dev__pytest-9359",
+    "repo": "pytest-dev/pytest",
+    "revision": "e2ee3144ed6e241dea8d96215fcdca18b3892551",
+    "package": "src/_pytest",
+    "issue": "Error message prints extra code line when using assert in python3.9",
+    "expected_files": [
+      "_code/source.py"
+    ]
+  }
+]

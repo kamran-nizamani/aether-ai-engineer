@@ -1,0 +1,8 @@
+[
+  {"id":"negative-flask-document","snapshot":"pallets__flask-4045","issue":"Table headings move below captions when importing a scanned PDF document"},
+  {"id":"negative-flask-audio","snapshot":"pallets__flask-4992","issue":"Uploaded audio skips the chorus when playing a live playlist"},
+  {"id":"negative-requests-calendar","snapshot":"psf__requests-3362","issue":"Calendar export omits recurring events after changing the timezone"},
+  {"id":"negative-requests-chess","snapshot":"psf__requests-863","issue":"Board preview doubles the first row after a chess game is loaded"},
+  {"id":"negative-pytest-image","snapshot":"pytest-dev__pytest-5221","issue":"Image thumbnail generation ignores the rotated width for portrait photos"},
+  {"id":"negative-pytest-invoice","snapshot":"pytest-dev__pytest-7168","issue":"Invoice total rounds down the shipping plus VAT amount when two currencies are selected"}
+]

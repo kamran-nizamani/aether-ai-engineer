@@ -1,0 +1,372 @@
+{
+  "cases": 10,
+  "negative_cases": 6,
+  "scores": {
+    "lexical": {
+      "top_1": 2,
+      "top_5": 7,
+      "negative_review": 5
+    },
+    "hybrid": {
+      "top_1": 1,
+      "top_5": 7,
+      "negative_review": 5
+    },
+    "fusion": {
+      "top_1": 2,
+      "top_5": 7,
+      "negative_review": 5
+    }
+  },
+  "rankings": {
+    "pallets__flask-4045": {
+      "lexical": [
+        "helpers.py",
+        "app.py",
+        "scaffold.py",
+        "ctx.py",
+        "sessions.py"
+      ],
+      "hybrid": [
+        "helpers.py",
+        "ctx.py",
+        "app.py",
+        "scaffold.py",
+        "sessions.py"
+      ],
+      "fusion": [
+        "helpers.py",
+        "app.py",
+        "ctx.py",
+        "scaffold.py",
+        "sessions.py"
+      ]
+    },
+    "pallets__flask-4992": {
+      "lexical": [
+        "app.py",
+        "helpers.py",
+        "scaffold.py",
+        "config.py",
+        "cli.py"
+      ],
+      "hybrid": [
+        "app.py",
+        "helpers.py",
+        "scaffold.py",
+        "config.py",
+        "cli.py"
+      ],
+      "fusion": [
+        "app.py",
+        "helpers.py",
+        "scaffold.py",
+        "config.py",
+        "cli.py"
+      ]
+    },
+    "psf__requests-2317": {
+      "lexical": [
+        "packages/chardet/hebrewprober.py",
+        "models.py",
+        "packages/urllib3/packages/six.py",
+        "sessions.py",
+        "compat.py"
+      ],
+      "hybrid": [
+        "packages/chardet/hebrewprober.py",
+        "models.py",
+        "packages/urllib3/packages/six.py",
+        "sessions.py",
+        "compat.py"
+      ],
+      "fusion": [
+        "packages/chardet/hebrewprober.py",
+        "models.py",
+        "packages/urllib3/packages/six.py",
+        "sessions.py",
+        "compat.py"
+      ]
+    },
+    "psf__requests-3362": {
+      "lexical": [
+        "models.py",
+        "packages/chardet/hebrewprober.py",
+        "utils.py",
+        "packages/urllib3/packages/six.py",
+        "packages/urllib3/fields.py"
+      ],
+      "hybrid": [
+        "models.py",
+        "utils.py",
+        "packages/chardet/hebrewprober.py",
+        "packages/urllib3/packages/ordered_dict.py",
+        "packages/urllib3/filepost.py"
+      ],
+      "fusion": [
+        "models.py",
+        "packages/chardet/hebrewprober.py",
+        "utils.py",
+        "packages/urllib3/packages/six.py",
+        "packages/urllib3/packages/ordered_dict.py"
+      ]
+    },
+    "psf__requests-863": {
+      "lexical": [
+        "models.py",
+        "packages/oauthlib/common.py",
+        "sessions.py",
+        "packages/oauthlib/oauth1/rfc5849/__init__.py",
+        "auth.py"
+      ],
+      "hybrid": [
+        "models.py",
+        "packages/oauthlib/common.py",
+        "sessions.py",
+        "utils.py",
+        "cookies.py"
+      ],
+      "fusion": [
+        "models.py",
+        "packages/oauthlib/common.py",
+        "sessions.py",
+        "packages/oauthlib/oauth1/rfc5849/__init__.py",
+        "utils.py"
+      ]
+    },
+    "pytest-dev__pytest-11143": {
+      "lexical": [
+        "assertion/rewrite.py",
+        "python.py",
+        "assertion/__init__.py",
+        "doctest.py",
+        "_code/code.py"
+      ],
+      "hybrid": [
+        "python.py",
+        "assertion/rewrite.py",
+        "assertion/__init__.py",
+        "config/__init__.py",
+        "terminal.py"
+      ],
+      "fusion": [
+        "assertion/rewrite.py",
+        "python.py",
+        "assertion/__init__.py",
+        "doctest.py",
+        "config/__init__.py"
+      ]
+    },
+    "pytest-dev__pytest-5221": {
+      "lexical": [
+        "setuponly.py",
+        "terminal.py",
+        "doctest.py",
+        "fixtures.py",
+        "python.py"
+      ],
+      "hybrid": [
+        "fixtures.py",
+        "python.py",
+        "setuponly.py",
+        "doctest.py",
+        "unittest.py"
+      ],
+      "fusion": [
+        "setuponly.py",
+        "fixtures.py",
+        "python.py",
+        "doctest.py",
+        "terminal.py"
+      ]
+    },
+    "pytest-dev__pytest-5413": {
+      "lexical": [
+        "python_api.py",
+        "pytester.py",
+        "_code/code.py",
+        "assertion/rewrite.py",
+        "doctest.py"
+      ],
+      "hybrid": [
+        "python_api.py",
+        "assertion/rewrite.py",
+        "pytester.py",
+        "_code/code.py",
+        "monkeypatch.py"
+      ],
+      "fusion": [
+        "python_api.py",
+        "pytester.py",
+        "assertion/rewrite.py",
+        "_code/code.py",
+        "doctest.py"
+      ]
+    },
+    "pytest-dev__pytest-7168": {
+      "lexical": [
+        "config/__init__.py",
+        "reports.py",
+        "capture.py",
+        "debugging.py",
+        "hookspec.py"
+      ],
+      "hybrid": [
+        "capture.py",
+        "debugging.py",
+        "hookspec.py",
+        "junitxml.py",
+        "resultlog.py"
+      ],
+      "fusion": [
+        "capture.py",
+        "debugging.py",
+        "hookspec.py",
+        "config/__init__.py",
+        "reports.py"
+      ]
+    },
+    "pytest-dev__pytest-9359": {
+      "lexical": [
+        "assertion/rewrite.py",
+        "fixtures.py",
+        "monkeypatch.py",
+        "config/__init__.py",
+        "nodes.py"
+      ],
+      "hybrid": [
+        "assertion/rewrite.py",
+        "fixtures.py",
+        "monkeypatch.py",
+        "terminal.py",
+        "python.py"
+      ],
+      "fusion": [
+        "assertion/rewrite.py",
+        "fixtures.py",
+        "monkeypatch.py",
+        "config/__init__.py",
+        "terminal.py"
+      ]
+    }
+  },
+  "negative_rankings": {
+    "negative-flask-document": {
+      "lexical": [
+        "cli.py",
+        "app.py",
+        "ctx.py",
+        "scaffold.py"
+      ],
+      "hybrid": [
+        "cli.py",
+        "app.py",
+        "ctx.py",
+        "scaffold.py"
+      ],
+      "fusion": [
+        "cli.py",
+        "app.py",
+        "ctx.py",
+        "scaffold.py"
+      ]
+    },
+    "negative-flask-audio": {
+      "lexical": [],
+      "hybrid": [],
+      "fusion": []
+    },
+    "negative-requests-calendar": {
+      "lexical": [
+        "cookies.py",
+        "models.py",
+        "packages/chardet/hebrewprober.py",
+        "packages/urllib3/__init__.py",
+        "packages/urllib3/connection.py"
+      ],
+      "hybrid": [
+        "cookies.py",
+        "models.py",
+        "packages/chardet/hebrewprober.py",
+        "packages/urllib3/__init__.py",
+        "packages/urllib3/connection.py"
+      ],
+      "fusion": [
+        "cookies.py",
+        "models.py",
+        "packages/chardet/hebrewprober.py",
+        "packages/urllib3/__init__.py",
+        "packages/urllib3/connection.py"
+      ]
+    },
+    "negative-requests-chess": {
+      "lexical": [
+        "packages/urllib3/response.py",
+        "packages/chardet/hebrewprober.py",
+        "packages/chardet2/hebrewprober.py",
+        "packages/oauthlib/oauth1/rfc5849/__init__.py",
+        "packages/oauthlib/oauth1/rfc5849/signature.py"
+      ],
+      "hybrid": [
+        "packages/urllib3/response.py",
+        "packages/urllib3/util.py",
+        "packages/chardet/hebrewprober.py",
+        "packages/chardet2/hebrewprober.py",
+        "packages/oauthlib/oauth1/rfc5849/__init__.py"
+      ],
+      "fusion": [
+        "packages/urllib3/response.py",
+        "packages/chardet/hebrewprober.py",
+        "packages/chardet2/hebrewprober.py",
+        "packages/oauthlib/oauth1/rfc5849/__init__.py",
+        "packages/urllib3/util.py"
+      ]
+    },
+    "negative-pytest-image": {
+      "lexical": [
+        "_code/__init__.py",
+        "assertion/util.py",
+        "cacheprovider.py",
+        "fixtures.py",
+        "terminal.py"
+      ],
+      "hybrid": [
+        "terminal.py",
+        "_code/__init__.py",
+        "assertion/util.py",
+        "cacheprovider.py",
+        "fixtures.py"
+      ],
+      "fusion": [
+        "_code/__init__.py",
+        "assertion/util.py",
+        "terminal.py",
+        "cacheprovider.py",
+        "fixtures.py"
+      ]
+    },
+    "negative-pytest-invoice": {
+      "lexical": [
+        "hookspec.py",
+        "terminal.py",
+        "python.py",
+        "cacheprovider.py",
+        "_code/code.py"
+      ],
+      "hybrid": [
+        "hookspec.py",
+        "terminal.py",
+        "python.py",
+        "cacheprovider.py",
+        "_code/code.py"
+      ],
+      "fusion": [
+        "hookspec.py",
+        "terminal.py",
+        "python.py",
+        "cacheprovider.py",
+        "_code/code.py"
+      ]
+    }
+  }
+}

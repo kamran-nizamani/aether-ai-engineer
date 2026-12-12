@@ -31,3 +31,29 @@ under `SNAPSHOTS/<id>/` (e.g. paths start with `modeling/`, not `astropy/`).
 Retain the package's Python tests and modules, and do not install or execute it.
 Then run `python evaluation/evaluate.py SNAPSHOTS` with Python 3.12. Per-case
 results and source fingerprints are recorded in `evaluation/results.json`.
+
+## Second set and false-review audit
+
+A separate convenience sample, selected before scoring, contains ten additional
+SWE-bench Lite title queries: Flask (2), Requests (3), and pytest (5). Six
+invented, unrelated queries deliberately use everyday engineering vocabulary.
+A false review is any returned candidate on a known out-of-scope query.
+As above, we score any changed source file, not a verified fix.
+
+| Method | Top 1 | Top 5 | False reviews |
+| --- | ---: | ---: | ---: |
+| Lexical | 2/10 | 7/10 | 5/6 |
+| Lexical + AST | 1/10 | 7/10 | 5/6 |
+| Equal-weight reciprocal-rank fusion | 2/10 | 7/10 | 5/6 |
+
+Across both positive sets, lexical is 6/20 top one and 16/20 top five; hybrid is
+7/20 and 15/20. Fusion was tested only on the second set and was not added to
+the CLI. The high false-review count shows that overlap is not evidence of
+scope. Keep output advisory and work on an explicit abstention gate next.
+This is not a representative accuracy estimate.
+
+Prepare snapshots using `evaluation/secondary_issues.json` as above, respecting
+the package paths (e.g. `src/_pytest`), and run
+`python evaluation/audit.py SNAPSHOTS`. Negative queries reuse those snapshots.
+The manifest, query text and complete rankings are checked in; upstream
+repository files and patches are not.
