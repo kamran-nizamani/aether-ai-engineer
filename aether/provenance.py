@@ -5,6 +5,8 @@ import io
 import json
 from pathlib import Path
 
+from aether.contract import validate_result
+
 MAX_RESULT_BYTES = 1024 * 1024
 
 
@@ -36,17 +38,13 @@ def cite(lines, start, end, file_digest, query, tokenize_terms):
 
 def verify(files, issue, result, tokenize_terms):
     """Validate source identifiers, line bounds and citation terms, not diagnosis."""
+    validate_result(result)
     if result['snapshot_sha256'] != snapshot_digest(files):
         raise ValueError('snapshot digest mismatch')
     by_path = {path: (source, digest) for path, source, digest in files}
     query = tokenize_terms(issue)
     seen = set()
     evidence = result['evidence']
-    if not isinstance(evidence, list) or len(evidence) > 5:
-        raise ValueError('evidence must be a list of at most five citations')
-    expected_status = 'review' if evidence else 'insufficient_evidence'
-    if result['status'] != expected_status:
-        raise ValueError('result status does not match the presence of citations')
     for row in evidence:
         path = row['path']
         if path not in by_path or path in seen:
@@ -62,6 +60,15 @@ def verify(files, issue, result, tokenize_terms):
         except (KeyError, ValueError) as exc:
             raise ValueError(f'{path}: {exc}') from exc
     return {'status': 'verified', 'citations': len(seen)}
+
+
+def unique_object(items):
+    result = {}
+    for key, value in items:
+        if key in result:
+            raise ValueError(f'duplicate result key: {key}')
+        result[key] = value
+    return result
 
 
 def main(argv=None):
@@ -81,7 +88,9 @@ def main(argv=None):
             data = handle.read(MAX_RESULT_BYTES + 1)
         if len(data) > MAX_RESULT_BYTES:
             raise ValueError('result exceeds 1 MiB')
-        print(json.dumps(verify(snapshot(args.source), args.issue, json.loads(data), terms)))
+        result = json.loads(data, object_pairs_hook=unique_object)
+        validate_result(result)
+        print(json.dumps(verify(snapshot(args.source), args.issue, result, terms)))
     except (OSError, KeyError, TypeError, ValueError) as exc:
         parser.error(str(exc))
 

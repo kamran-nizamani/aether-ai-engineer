@@ -35,3 +35,16 @@ re-encoded as UTF-8, preserving line endings. The verifier checks the local
 snapshot, exact bounds, hashes and terms without reranking or running source.
 It does not validate that the citation explains a bug or that a fix works.
 A legitimate abstention can verify with zero citations.
+
+### JSON result contract
+
+The plan emits `schema_version: 1`, an integer identifying the shape of the
+JSON result. Required fields are `snapshot_sha256`, `mode`, `status`,
+`evidence`, `review_steps` and `tests_executed`. Each evidence row requires
+`path`, inclusive `start_line` and `end_line`, nullable `symbol`,
+`matched_terms`, `citation_terms`, `file_sha256` and `span_sha256`.
+`selection` is present when using the experimental filter. Additional fields
+are allowed; version 1 will keep its required fields and types. The verifier
+rejects unversioned/malformed or unsupported results with CLI exit code 2;
+rerun older plans to regenerate versioned JSON. A valid abstention remains a
+successful plan (exit code 0), not missing data.

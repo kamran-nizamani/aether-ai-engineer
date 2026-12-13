@@ -10,6 +10,7 @@ import re
 import tokenize
 from collections import Counter
 
+from aether.contract import SCHEMA_VERSION
 from aether.provenance import cite, snapshot_digest, source_lines
 
 SKIP = {'.git', '.venv', '__pycache__', 'node_modules', 'build', 'dist'}
@@ -107,6 +108,7 @@ def plan(root, issue, mode='hybrid', limit=5, *, selective=False):
         row.update(cite(source_lines(source), row['start_line'], row['end_line'],
                         file_digest, query, terms))
     result = {
+        'schema_version': SCHEMA_VERSION,
         'snapshot_sha256': snapshot_digest(files),
         'mode': mode,
         'status': 'review' if evidence else 'insufficient_evidence',
