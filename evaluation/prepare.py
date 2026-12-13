@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from aether.__main__ import MAX_BYTES, MAX_FILES, MAX_SNAPSHOT_BYTES, SKIP
-from fixtures import relative_parts, snapshot_id, validate_fixtures
+from evaluation.fixtures import relative_parts, snapshot_id, validate_fixtures
 
 
 def git(repository, *args):
@@ -69,7 +69,7 @@ def copy_package(repository, case, output):
         file.write_bytes(data)
 
 
-def prepare(output, rows, negatives):
+def prepare(output, rows, negatives, *, negative_sources=(), validate=None):
     if output.is_symlink():
         raise ValueError(f'Destination is a symlink: {output}')
     output = output.resolve()
@@ -77,7 +77,7 @@ def prepare(output, rows, negatives):
         raise ValueError(f'Destination already exists: {output}')
     groups = defaultdict(list)
     names = set()
-    for case in rows:
+    for case in [*rows, *negative_sources]:
         validate_case(case)
         if case['id'] in names:
             raise ValueError(f'Duplicate snapshot ID: {case["id"]}')
@@ -102,6 +102,8 @@ def prepare(output, rows, negatives):
         with ThreadPoolExecutor(max_workers=3) as pool:
             list(pool.map(prepare_group, enumerate(sorted(groups.items()))))
         validate_fixtures(staged, rows, negatives)
+        if validate is not None:
+            validate(staged)
         if output.exists():
             raise ValueError(f'Destination already exists: {output}')
         staged.rename(output)

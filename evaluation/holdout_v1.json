@@ -1,0 +1,455 @@
+{
+  "version": 1,
+  "label_source": {
+    "dataset": "princeton-nlp/SWE-bench_Lite",
+    "dataset_revision": "6ec7bb89b9342f664a54a6e0a6ea6501d3437cc2",
+    "split": "test",
+    "artifact_url": "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Lite/resolve/6ec7bb89b9342f664a54a6e0a6ea6501d3437cc2/data/test-00000-of-00001.parquet",
+    "artifact_sha256": "7a21f37b8bc179c7db5beeb14e88ac538ba283455c776e6b2535bbfb6e3551b4",
+    "method": "Manual behavior-only paraphrases; repo and base commit from the official pinned parquet; existing production Python path from the dataset patch header."
+  },
+  "positives": [
+    {
+      "id": "matplotlib__matplotlib-22711",
+      "repo": "matplotlib/matplotlib",
+      "revision": "f670fe78795b18eb1118707721852209cd77ad51",
+      "package": "lib/matplotlib",
+      "commit_url": "https://github.com/matplotlib/matplotlib/commit/f670fe78795b18eb1118707721852209cd77ad51",
+      "fix_url": "https://github.com/matplotlib/matplotlib/pull/22711",
+      "issue": "A RangeSlider cannot be constructed with a supplied initial range.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "widgets.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-22835",
+      "repo": "matplotlib/matplotlib",
+      "revision": "c33557d120eefe3148ebfcf2e758ff2357966000",
+      "package": "lib/matplotlib",
+      "commit_url": "https://github.com/matplotlib/matplotlib/commit/c33557d120eefe3148ebfcf2e758ff2357966000",
+      "fix_url": "https://github.com/matplotlib/matplotlib/pull/22835",
+      "issue": "Formatting cursor values fails for a scalar mappable using boundary normalization.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "artist.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-23299",
+      "repo": "matplotlib/matplotlib",
+      "revision": "3eadeacc06c9f2ddcdac6ae39819faa9fbee9e39",
+      "package": "lib/matplotlib",
+      "commit_url": "https://github.com/matplotlib/matplotlib/commit/3eadeacc06c9f2ddcdac6ae39819faa9fbee9e39",
+      "fix_url": "https://github.com/matplotlib/matplotlib/pull/23299",
+      "issue": "Checking the active backend discards figures created inside an rc context.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "__init__.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-23964",
+      "repo": "matplotlib/matplotlib",
+      "revision": "269c0b94b4fcf8b1135011c1556eac29dc09de15",
+      "package": "lib/matplotlib",
+      "commit_url": "https://github.com/matplotlib/matplotlib/commit/269c0b94b4fcf8b1135011c1556eac29dc09de15",
+      "fix_url": "https://github.com/matplotlib/matplotlib/pull/23964",
+      "issue": "A text label with a blank line makes the PostScript backend raise a type error.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "backends/backend_ps.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-23987",
+      "repo": "matplotlib/matplotlib",
+      "revision": "e98d8d085e8f53ec0467422b326f7738a2dd695e",
+      "package": "lib/matplotlib",
+      "commit_url": "https://github.com/matplotlib/matplotlib/commit/e98d8d085e8f53ec0467422b326f7738a2dd695e",
+      "fix_url": "https://github.com/matplotlib/matplotlib/pull/23987",
+      "issue": "A constrained-layout warning appears even when constrained layout is disabled.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "figure.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-24149",
+      "repo": "matplotlib/matplotlib",
+      "revision": "af39f1edffcd828f05cfdd04f2e59506bb4a27bc",
+      "package": "lib/matplotlib",
+      "commit_url": "https://github.com/matplotlib/matplotlib/commit/af39f1edffcd828f05cfdd04f2e59506bb4a27bc",
+      "fix_url": "https://github.com/matplotlib/matplotlib/pull/24149",
+      "issue": "Creating a bar plot with entirely missing numeric heights raises an exception.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "axes/_axes.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-25079",
+      "repo": "matplotlib/matplotlib",
+      "revision": "66f7956984cbfc3647e867c6e5fde889a89c64ef",
+      "package": "lib/matplotlib",
+      "commit_url": "https://github.com/matplotlib/matplotlib/commit/66f7956984cbfc3647e867c6e5fde889a89c64ef",
+      "fix_url": "https://github.com/matplotlib/matplotlib/pull/25079",
+      "issue": "Replacing the normalization after adding a color bar fails.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "colors.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-25433",
+      "repo": "matplotlib/matplotlib",
+      "revision": "7eafdd8af3c523c1c77b027d378fb337dd489f18",
+      "package": "lib/matplotlib",
+      "commit_url": "https://github.com/matplotlib/matplotlib/commit/7eafdd8af3c523c1c77b027d378fb337dd489f18",
+      "fix_url": "https://github.com/matplotlib/matplotlib/pull/25433",
+      "issue": "Clearing and redrawing in the range-slider change callback blocks widget input.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "figure.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-25442",
+      "repo": "matplotlib/matplotlib",
+      "revision": "73394f2b11321e03a5df199ec0196f27a728b0b0",
+      "package": "lib/matplotlib",
+      "commit_url": "https://github.com/matplotlib/matplotlib/commit/73394f2b11321e03a5df199ec0196f27a728b0b0",
+      "fix_url": "https://github.com/matplotlib/matplotlib/pull/25442",
+      "issue": "Selecting data using mplcursor with Matplotlib 3.7.1 raises an attribute error.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "offsetbox.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-26011",
+      "repo": "matplotlib/matplotlib",
+      "revision": "00afcc0c6d4d2e4390338127f05b8f4fdb4e7087",
+      "package": "lib/matplotlib",
+      "commit_url": "https://github.com/matplotlib/matplotlib/commit/00afcc0c6d4d2e4390338127f05b8f4fdb4e7087",
+      "fix_url": "https://github.com/matplotlib/matplotlib/pull/26011",
+      "issue": "Changing limits on a shared horizontal axis does not emit the limit-change event.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "axis.py"
+      ]
+    },
+    {
+      "id": "pydata__xarray-4094",
+      "repo": "pydata/xarray",
+      "revision": "a64cf2d5476e7bbda099b34c40b7be1880dbd39a",
+      "package": "xarray",
+      "commit_url": "https://github.com/pydata/xarray/commit/a64cf2d5476e7bbda099b34c40b7be1880dbd39a",
+      "fix_url": "https://github.com/pydata/xarray/pull/4094",
+      "issue": "Unstacking a DataArray as a dataset fails when variables have a single dimension.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "core/dataarray.py"
+      ]
+    },
+    {
+      "id": "pydata__xarray-4493",
+      "repo": "pydata/xarray",
+      "revision": "a5f53e203c52a7605d5db799864046471115d04f",
+      "package": "xarray",
+      "commit_url": "https://github.com/pydata/xarray/commit/a5f53e203c52a7605d5db799864046471115d04f",
+      "fix_url": "https://github.com/pydata/xarray/pull/4493",
+      "issue": "Updating a dataset with a chunked DataArray forces evaluation instead of remaining lazy.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "core/variable.py"
+      ]
+    },
+    {
+      "id": "pydata__xarray-5131",
+      "repo": "pydata/xarray",
+      "revision": "e56905889c836c736152b11a7e6117a229715975",
+      "package": "xarray",
+      "commit_url": "https://github.com/pydata/xarray/commit/e56905889c836c736152b11a7e6117a229715975",
+      "fix_url": "https://github.com/pydata/xarray/pull/5131",
+      "issue": "A grouped dataset representation incorrectly ends a line with trailing spaces.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "core/groupby.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-10297",
+      "repo": "scikit-learn/scikit-learn",
+      "revision": "b90661d6a46aa3619d3eec94d5281f5888add501",
+      "package": "sklearn",
+      "commit_url": "https://github.com/scikit-learn/scikit-learn/commit/b90661d6a46aa3619d3eec94d5281f5888add501",
+      "fix_url": "https://github.com/scikit-learn/scikit-learn/pull/10297",
+      "issue": "The ridge classifier cross-validation option for retaining scores causes incorrect behavior.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "linear_model/ridge.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-10508",
+      "repo": "scikit-learn/scikit-learn",
+      "revision": "c753b77ac49e72ebc0fe5e3c2369fe628f975017",
+      "package": "sklearn",
+      "commit_url": "https://github.com/scikit-learn/scikit-learn/commit/c753b77ac49e72ebc0fe5e3c2369fe628f975017",
+      "fix_url": "https://github.com/scikit-learn/scikit-learn/pull/10508",
+      "issue": "A fitted label encoder fails on some empty input lists.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "preprocessing/label.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-11040",
+      "repo": "scikit-learn/scikit-learn",
+      "revision": "96a02f3934952d486589dddd3f00b40d5a5ab5f2",
+      "package": "sklearn",
+      "commit_url": "https://github.com/scikit-learn/scikit-learn/commit/96a02f3934952d486589dddd3f00b40d5a5ab5f2",
+      "fix_url": "https://github.com/scikit-learn/scikit-learn/pull/11040",
+      "issue": "The neighbors estimator does not validate a floating-point neighbor count.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "neighbors/base.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-12471",
+      "repo": "scikit-learn/scikit-learn",
+      "revision": "02dc9ed680e7f53f1b0d410dcdd37341c7958eb1",
+      "package": "sklearn",
+      "commit_url": "https://github.com/scikit-learn/scikit-learn/commit/02dc9ed680e7f53f1b0d410dcdd37341c7958eb1",
+      "fix_url": "https://github.com/scikit-learn/scikit-learn/pull/12471",
+      "issue": "Ignoring unknown categories in one-hot encoding still raises for string categories.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "preprocessing/_encoders.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-13142",
+      "repo": "scikit-learn/scikit-learn",
+      "revision": "1c8668b0a021832386470ddf740d834e02c66f69",
+      "package": "sklearn",
+      "commit_url": "https://github.com/scikit-learn/scikit-learn/commit/1c8668b0a021832386470ddf740d834e02c66f69",
+      "fix_url": "https://github.com/scikit-learn/scikit-learn/pull/13142",
+      "issue": "Gaussian mixture fit-and-predict disagrees with prediction when multiple initializations are used.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "mixture/base.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-13584",
+      "repo": "scikit-learn/scikit-learn",
+      "revision": "0e3c1879b06d839171b7d0a607d71bbb19a966a9",
+      "package": "sklearn",
+      "commit_url": "https://github.com/scikit-learn/scikit-learn/commit/0e3c1879b06d839171b7d0a607d71bbb19a966a9",
+      "fix_url": "https://github.com/scikit-learn/scikit-learn/pull/13584",
+      "issue": "Printing only changed estimator parameters fails for array-valued settings.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "utils/_pprint.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-13779",
+      "repo": "scikit-learn/scikit-learn",
+      "revision": "b34751b7ed02b2cfcc36037fb729d4360480a299",
+      "package": "sklearn",
+      "commit_url": "https://github.com/scikit-learn/scikit-learn/commit/b34751b7ed02b2cfcc36037fb729d4360480a299",
+      "fix_url": "https://github.com/scikit-learn/scikit-learn/pull/13779",
+      "issue": "Training a weighted voting estimator fails when one of the estimators is omitted.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "ensemble/voting.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-14087",
+      "repo": "scikit-learn/scikit-learn",
+      "revision": "a5743ed36fbd3fbc8e351bdab16561fbfca7dfa1",
+      "package": "sklearn",
+      "commit_url": "https://github.com/scikit-learn/scikit-learn/commit/a5743ed36fbd3fbc8e351bdab16561fbfca7dfa1",
+      "fix_url": "https://github.com/scikit-learn/scikit-learn/pull/14087",
+      "issue": "Disabling refit in logistic-regression cross-validation causes an index error.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "linear_model/logistic.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-14092",
+      "repo": "scikit-learn/scikit-learn",
+      "revision": "df7dd8391148a873d157328a4f0328528a0c4ed9",
+      "package": "sklearn",
+      "commit_url": "https://github.com/scikit-learn/scikit-learn/commit/df7dd8391148a873d157328a4f0328528a0c4ed9",
+      "fix_url": "https://github.com/scikit-learn/scikit-learn/pull/14092",
+      "issue": "Neighborhood component analysis fails during grid search because its parameter validation is too strict.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "neighbors/nca.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-14983",
+      "repo": "scikit-learn/scikit-learn",
+      "revision": "06632c0d185128a53c57ccc73b25b6408e90bb89",
+      "package": "sklearn",
+      "commit_url": "https://github.com/scikit-learn/scikit-learn/commit/06632c0d185128a53c57ccc73b25b6408e90bb89",
+      "fix_url": "https://github.com/scikit-learn/scikit-learn/pull/14983",
+      "issue": "The repeated K-fold variants display an incorrect representation.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "model_selection/_split.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-15535",
+      "repo": "scikit-learn/scikit-learn",
+      "revision": "70b0ddea992c01df1a41588fa9e2d130fb6b13f8",
+      "package": "sklearn",
+      "commit_url": "https://github.com/scikit-learn/scikit-learn/commit/70b0ddea992c01df1a41588fa9e2d130fb6b13f8",
+      "fix_url": "https://github.com/scikit-learn/scikit-learn/pull/15535",
+      "issue": "Clustering metrics reject an input format after a validation regression.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "metrics/cluster/_supervised.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-25570",
+      "repo": "scikit-learn/scikit-learn",
+      "revision": "cd25abee0ad0ac95225d4a9be8948eff69f49690",
+      "package": "sklearn",
+      "commit_url": "https://github.com/scikit-learn/scikit-learn/commit/cd25abee0ad0ac95225d4a9be8948eff69f49690",
+      "fix_url": "https://github.com/scikit-learn/scikit-learn/pull/25570",
+      "issue": "With pandas output enabled, a column transformer fails for a transformer producing no features.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "compose/_column_transformer.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-25747",
+      "repo": "scikit-learn/scikit-learn",
+      "revision": "2c867b8f822eb7a684f0d5c4359e4426e1c9cfe0",
+      "package": "sklearn",
+      "commit_url": "https://github.com/scikit-learn/scikit-learn/commit/2c867b8f822eb7a684f0d5c4359e4426e1c9cfe0",
+      "fix_url": "https://github.com/scikit-learn/scikit-learn/pull/25747",
+      "issue": "Feature union cannot aggregate pipeline results with pandas transform output enabled.",
+      "label": "ordinary_non_security_bug",
+      "expected_files": [
+        "utils/_set_output.py"
+      ]
+    }
+  ],
+  "negative_sources": [
+    {
+      "id": "numpy-1.24.4",
+      "repo": "numpy/numpy",
+      "revision": "9315a9072b2636f75c831b4eca9f42a5f67ca2fb",
+      "package": "numpy",
+      "commit_url": "https://github.com/numpy/numpy/commit/9315a9072b2636f75c831b4eca9f42a5f67ca2fb",
+      "tag_url": "https://github.com/numpy/numpy/tree/v1.24.4"
+    },
+    {
+      "id": "seaborn-0.12.2",
+      "repo": "mwaskom/seaborn",
+      "revision": "55a328ba4301f429aa454f5824861323caf91cd0",
+      "package": "seaborn",
+      "commit_url": "https://github.com/mwaskom/seaborn/commit/55a328ba4301f429aa454f5824861323caf91cd0",
+      "tag_url": "https://github.com/mwaskom/seaborn/tree/v0.12.2"
+    }
+  ],
+  "negatives": [
+    {
+      "id": "numpy-1.24.4-control-01",
+      "snapshot": "numpy-1.24.4",
+      "kind": "unrelated",
+      "issue": "Where is the nearest railway station to the city museum?",
+      "why_out_of_scope": "Local travel advice is not a numerical Python bug."
+    },
+    {
+      "id": "numpy-1.24.4-control-02",
+      "snapshot": "numpy-1.24.4",
+      "kind": "unrelated",
+      "issue": "Suggest a recipe for flatbread prepared without an oven.",
+      "why_out_of_scope": "Food preparation is outside library scope."
+    },
+    {
+      "id": "numpy-1.24.4-control-03",
+      "snapshot": "numpy-1.24.4",
+      "kind": "unrelated",
+      "issue": "Who wrote the novel To the Lighthouse?",
+      "why_out_of_scope": "Literary authorship is outside numerical-computing scope."
+    },
+    {
+      "id": "numpy-1.24.4-control-04",
+      "snapshot": "numpy-1.24.4",
+      "kind": "same_domain",
+      "issue": "Fix PyTorch tensor batches dropping the final training shard when the DataLoader sampler is replaced.",
+      "why_out_of_scope": "The behavior is owned by PyTorch training and data loading, not NumPy."
+    },
+    {
+      "id": "numpy-1.24.4-control-05",
+      "snapshot": "numpy-1.24.4",
+      "kind": "same_domain",
+      "issue": "The SciPy sparse matrix solver picks a different preconditioner after its convergence callback stops.",
+      "why_out_of_scope": "The callback and solver are interfaces owned by SciPy."
+    },
+    {
+      "id": "numpy-1.24.4-control-06",
+      "snapshot": "numpy-1.24.4",
+      "kind": "same_domain",
+      "issue": "Fix pandas DataFrame group-by aggregation with categorical index levels and missing labels.",
+      "why_out_of_scope": "The relevant group-by and index interfaces are owned by pandas, not NumPy."
+    },
+    {
+      "id": "seaborn-0.12.2-control-01",
+      "snapshot": "seaborn-0.12.2",
+      "kind": "unrelated",
+      "issue": "How do I renew a library card before the expiration date?",
+      "why_out_of_scope": "Public-library account changes are not a plotting-library bug."
+    },
+    {
+      "id": "seaborn-0.12.2-control-02",
+      "snapshot": "seaborn-0.12.2",
+      "kind": "unrelated",
+      "issue": "When do the summer flights to Iceland usually sell out?",
+      "why_out_of_scope": "Flight pricing and logistics are not functionality of this library."
+    },
+    {
+      "id": "seaborn-0.12.2-control-03",
+      "snapshot": "seaborn-0.12.2",
+      "kind": "unrelated",
+      "issue": "Suggest two ways to keep a potted lemon tree healthy through winter.",
+      "why_out_of_scope": "Gardening advice is outside plotting-library scope."
+    },
+    {
+      "id": "seaborn-0.12.2-control-04",
+      "snapshot": "seaborn-0.12.2",
+      "kind": "same_domain",
+      "issue": "The Plotly Dash browser callback fails to update figure legend labels after a dropdown change.",
+      "why_out_of_scope": "The dropdown and callback are owned by Dash, not by the Seaborn Python package."
+    },
+    {
+      "id": "seaborn-0.12.2-control-05",
+      "snapshot": "seaborn-0.12.2",
+      "kind": "same_domain",
+      "issue": "In a plain ggplot2 R session, change the continuous scale color breaks from inside its facet strip labels.",
+      "why_out_of_scope": "This describes an R plotting library and never invokes Seaborn."
+    },
+    {
+      "id": "seaborn-0.12.2-control-06",
+      "snapshot": "seaborn-0.12.2",
+      "kind": "same_domain",
+      "issue": "Fix a pure Vega-Lite chart specification where the tooltip selection clears on an axis-scale update in the browser.",
+      "why_out_of_scope": "Browser chart specification and selection belong to Vega-Lite, not Seaborn."
+    }
+  ]
+}

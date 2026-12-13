@@ -1,0 +1,117 @@
+{
+  "manifest_sha256": "ed52b9c48d28a0e8f76dc09cac360fb7a68a2823a63b51ae2809b6b40683303c",
+  "snapshots": {
+    "matplotlib__matplotlib-22711": {
+      "snapshot_sha256": "b93991e71f4a5e0bb963ffb99cad5b4ae7dd651c7e5d96e5838f0111729c80d9",
+      "python_files": 240
+    },
+    "matplotlib__matplotlib-22835": {
+      "snapshot_sha256": "8c48fcc9fd071ec8b526908d5e04cc3e32d6fc7c1c73b573427b63c6b014ad72",
+      "python_files": 240
+    },
+    "matplotlib__matplotlib-23299": {
+      "snapshot_sha256": "4e507c9ced73cc78ec6a316a367084a811e004a2e06faad0c38b675652ae4a5b",
+      "python_files": 243
+    },
+    "matplotlib__matplotlib-23964": {
+      "snapshot_sha256": "90c396214f8282b819fbb86de0f6489fcc4cdb758ff090a157ced38717f9aee3",
+      "python_files": 244
+    },
+    "matplotlib__matplotlib-23987": {
+      "snapshot_sha256": "4f045061deb0176597bcec2e4fcfe95d5344bc43bfdf99da1d5591f58d6f97e2",
+      "python_files": 244
+    },
+    "matplotlib__matplotlib-24149": {
+      "snapshot_sha256": "cbe1ec3376dc9dab6a6c7e370f30e42ff35228edc201d4f9230b25aa5e8a74f0",
+      "python_files": 244
+    },
+    "matplotlib__matplotlib-25079": {
+      "snapshot_sha256": "3976445a85611ab9624dab177d4f0aa91f2e0f2c207287392620e2538c30c58a",
+      "python_files": 244
+    },
+    "matplotlib__matplotlib-25433": {
+      "snapshot_sha256": "e2f203417b42cd043194e6c3a21a64613c1317e2eab3bb037bef319ee3aeb5b4",
+      "python_files": 244
+    },
+    "matplotlib__matplotlib-25442": {
+      "snapshot_sha256": "519bc8f881c40bb670afda26210aff00ff140fec5fd9dd063d6485737d63c126",
+      "python_files": 244
+    },
+    "matplotlib__matplotlib-26011": {
+      "snapshot_sha256": "8d3d9e792eea9b8e81908f14dbb5d2cffd582c04b181e82d69529acb88bb062d",
+      "python_files": 246
+    },
+    "numpy-1.24.4": {
+      "snapshot_sha256": "444fa3577cc6f4e4b9e0631ff706abb5adb7c74bc3545fdea0a2637d617a66d0",
+      "python_files": 490
+    },
+    "pydata__xarray-4094": {
+      "snapshot_sha256": "1b357c87f8f2f3a5cf6c00e8c177b6c35c4f95812368f55f44ab64f728c90ffc",
+      "python_files": 121
+    },
+    "pydata__xarray-4493": {
+      "snapshot_sha256": "fb28c6f169b8dcf5892ae887595db9fd51ce617270f3143a15a501d22aa37b10",
+      "python_files": 126
+    },
+    "pydata__xarray-5131": {
+      "snapshot_sha256": "c55bd38e0cf12727c3edced931ae3016e6d72c1eb4620da52860c0072ac7b7be",
+      "python_files": 125
+    },
+    "scikit-learn__scikit-learn-10297": {
+      "snapshot_sha256": "da66a57779ac08bb27c44044c59b831e38b0263f530d49e92b288c901026f426",
+      "python_files": 413
+    },
+    "scikit-learn__scikit-learn-10508": {
+      "snapshot_sha256": "c14e0af049a7b731e626229ab06a969c6d1258033b52852b261f80f831f47a1d",
+      "python_files": 412
+    },
+    "scikit-learn__scikit-learn-11040": {
+      "snapshot_sha256": "86edf5af586a95abd0df11af3d9a9df628c32bb4ea268237ac66da8309446d51",
+      "python_files": 424
+    },
+    "scikit-learn__scikit-learn-12471": {
+      "snapshot_sha256": "248deeae9890a0ffa09fd23f214c1191259605e7aa14df2c5a0b4eb7bda84bf2",
+      "python_files": 456
+    },
+    "scikit-learn__scikit-learn-13142": {
+      "snapshot_sha256": "a5e897851789a1ee311969fb7abf491294dea3d167da0f6ef720db865507c718",
+      "python_files": 456
+    },
+    "scikit-learn__scikit-learn-13584": {
+      "snapshot_sha256": "6620653b09c7fe41b2a656fb7246eef996ca89ebccdbdd3f8b1a497e5fb5b8c9",
+      "python_files": 458
+    },
+    "scikit-learn__scikit-learn-13779": {
+      "snapshot_sha256": "75071df33b8b939c8f724ca76e84c895072a9e67041170e66d3c87623bca9057",
+      "python_files": 431
+    },
+    "scikit-learn__scikit-learn-14087": {
+      "snapshot_sha256": "6315f474086084b5ddc076101182ddcbf92c445b8f9410ea9a540169049a2877",
+      "python_files": 430
+    },
+    "scikit-learn__scikit-learn-14092": {
+      "snapshot_sha256": "850f3e5faaac2f7b64a4b8f240b11c6617c0817bdd14c915321998e8f557d626",
+      "python_files": 430
+    },
+    "scikit-learn__scikit-learn-14983": {
+      "snapshot_sha256": "51f494d6f7147eb4d5e80f07cfd92a86f52d64c210e5e95df74225cc944b29eb",
+      "python_files": 445
+    },
+    "scikit-learn__scikit-learn-15535": {
+      "snapshot_sha256": "48632ed08d9895bd59b91f35a74bfcdf92c80c433d0bedef2cbf781081f2581c",
+      "python_files": 452
+    },
+    "scikit-learn__scikit-learn-25570": {
+      "snapshot_sha256": "8cc873679141a59d1d8d83e683915a6935d26a4ef6e74c0f7ffd62193dabd1af",
+      "python_files": 537
+    },
+    "scikit-learn__scikit-learn-25747": {
+      "snapshot_sha256": "c75e5574eee97de6af3f8fe5abddf70ce1a46b679a903d16dd1ebf89263465c5",
+      "python_files": 537
+    },
+    "seaborn-0.12.2": {
+      "snapshot_sha256": "6ad693f8f90329c18adad630f87d892955bde8c89ae0be9833d7630c6efddc98",
+      "python_files": 55
+    }
+  }
+}
