@@ -4,6 +4,7 @@ from fractions import Fraction
 import json
 from pathlib import Path
 from evaluate import plan
+from fixtures import validate_fixtures
 
 
 def fuse(lexical, hybrid, count=5):
@@ -24,6 +25,7 @@ def ordered(root, text):
 
 
 def run(root, cases, negatives):
+    validate_fixtures(root, cases, negatives)
     modes = ('lexical', 'hybrid', 'fusion')
     report = {mode: {'top_1': 0, 'top_5': 0, 'negative_review': 0}
               for mode in modes}

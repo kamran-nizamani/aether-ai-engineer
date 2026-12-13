@@ -25,11 +25,23 @@ retrieval scores, not all-files recall, a repair score, or a SWE-bench solve rat
 
 ## Reproduce
 
-Use the manifest in `evaluation/real_issues.json` to retrieve each public repo's
-pinned revision as source only. Place the contents of its named Python package
-under `SNAPSHOTS/<id>/` (e.g. paths start with `modeling/`, not `astropy/`).
-Retain the package's Python tests and modules, and do not install or execute it.
-Then run `python evaluation/evaluate.py SNAPSHOTS` with Python 3.12. Per-case
+With Python 3.12 and Git, prepare an unused directory once, then score offline:
+
+```sh
+python evaluation/prepare.py /tmp/aether-snapshots
+python evaluation/evaluate.py /tmp/aether-snapshots
+python evaluation/audit.py /tmp/aether-snapshots
+python evaluation/selective.py /tmp/aether-snapshots --set first
+python evaluation/selective.py /tmp/aether-snapshots --set second
+```
+
+Only preparation needs network access. It fetches the full commit IDs in the
+checked-in manifests from public GitHub repositories and copies regular Python
+source blobs from each nominated package to `SNAPSHOTS/<id>/`. It does not check
+out the dependency trees, install them, run their code, or follow symlinks.
+Existing output directories are not reused. Before scoring, the evaluators
+reject missing or empty source snapshots and missing gold paths; a real
+abstention on a valid snapshot still contributes to the score. Per-case
 results and source fingerprints are recorded in `evaluation/results.json`.
 
 ## Second set and false-review audit
@@ -52,8 +64,7 @@ the CLI. The high false-review count shows that overlap is not evidence of
 scope. Keep output advisory and work on an explicit abstention gate next.
 This is not a representative accuracy estimate.
 
-Prepare snapshots using `evaluation/secondary_issues.json` as above, respecting
-the package paths (e.g. `src/_pytest`), and run
-`python evaluation/audit.py SNAPSHOTS`. Negative queries reuse those snapshots.
+Preparation also reads `evaluation/secondary_issues.json` and respects its
+package paths (e.g. `src/_pytest`). Negative queries reuse those snapshots.
 The manifest, query text and complete rankings are checked in; upstream
 repository files and patches are not.

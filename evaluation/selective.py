@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 from evaluate import plan
+from fixtures import validate_fixtures
 
 
 def cases(name):
@@ -10,6 +11,7 @@ def cases(name):
 
 
 def compare(root, rows, negatives):
+    validate_fixtures(root, rows, negatives)
     scores = {}
     for mode in ('lexical', 'hybrid'):
         for selective in (False, True):

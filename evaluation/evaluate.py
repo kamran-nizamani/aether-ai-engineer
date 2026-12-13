@@ -7,14 +7,14 @@ import tokenize
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from aether.__main__ import plan
+from fixtures import validate_fixtures
 
 
 def measure(data, root):
+    validate_fixtures(root, data)
     details = {'lexical': [], 'hybrid': []}
     for case in data:
         snapshot = root / case['id']
-        if not snapshot.is_dir():
-            raise FileNotFoundError(f'Missing snapshot {case["id"]}')
         expected = set(case['expected_files'])
         for mode, rows in details.items():
             try:
