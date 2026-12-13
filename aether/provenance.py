@@ -1,0 +1,90 @@
+"""Check citation provenance offline without rerunning ranking or importing sources."""
+import argparse
+import hashlib
+import io
+import json
+from pathlib import Path
+
+MAX_RESULT_BYTES = 1024 * 1024
+
+
+def digest_text(text):
+    return hashlib.sha256(text.encode('utf-8')).hexdigest()
+
+
+def source_lines(source):
+    """Read Python physical lines; form-feed and Unicode separators are not EOL."""
+    return list(io.StringIO(source, newline=''))
+
+
+def snapshot_digest(files):
+    manifest = json.dumps([(path, digest) for path, _, digest in files], separators=(',', ':'))
+    return digest_text(manifest)
+
+
+def cite(lines, start, end, file_digest, query, tokenize_terms):
+    """Identify exact decoded inclusive source lines, including their line breaks."""
+    if type(start) is not int or type(end) is not int or not 1 <= start <= end <= len(lines):
+        raise ValueError(f'invalid citation range: {start!r} to {end!r}')
+    excerpt = ''.join(lines[start - 1:end])
+    return {
+        'file_sha256': file_digest,
+        'span_sha256': digest_text(excerpt),
+        'citation_terms': sorted(query & tokenize_terms(excerpt)),
+    }
+
+
+def verify(files, issue, result, tokenize_terms):
+    """Validate source identifiers, line bounds and citation terms, not diagnosis."""
+    if result['snapshot_sha256'] != snapshot_digest(files):
+        raise ValueError('snapshot digest mismatch')
+    by_path = {path: (source, digest) for path, source, digest in files}
+    query = tokenize_terms(issue)
+    seen = set()
+    evidence = result['evidence']
+    if not isinstance(evidence, list) or len(evidence) > 5:
+        raise ValueError('evidence must be a list of at most five citations')
+    expected_status = 'review' if evidence else 'insufficient_evidence'
+    if result['status'] != expected_status:
+        raise ValueError('result status does not match the presence of citations')
+    for row in evidence:
+        path = row['path']
+        if path not in by_path or path in seen:
+            raise ValueError(f'unknown or repeated citation path: {path!r}')
+        seen.add(path)
+        source, digest = by_path[path]
+        try:
+            expected = cite(source_lines(source), row['start_line'],
+                            row['end_line'], digest, query, tokenize_terms)
+            for field, value in expected.items():
+                if row[field] != value:
+                    raise ValueError(f'{field} mismatch')
+        except (KeyError, ValueError) as exc:
+            raise ValueError(f'{path}: {exc}') from exc
+    return {'status': 'verified', 'citations': len(seen)}
+
+
+def main(argv=None):
+    from aether.__main__ import snapshot, terms
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('source', type=Path)
+    parser.add_argument('result', type=Path, help='JSON from python -m aether')
+    parser.add_argument('--issue', required=True, help='Original issue text')
+    args = parser.parse_args(argv)
+    if not args.source.is_dir() or args.source.is_symlink():
+        parser.error('source must be a local directory, not a symlink')
+    if not args.issue.strip() or len(args.issue) > 16_000:
+        parser.error('issue must contain between 1 and 16,000 characters')
+    try:
+        with args.result.open('rb') as handle:
+            data = handle.read(MAX_RESULT_BYTES + 1)
+        if len(data) > MAX_RESULT_BYTES:
+            raise ValueError('result exceeds 1 MiB')
+        print(json.dumps(verify(snapshot(args.source), args.issue, json.loads(data), terms)))
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == '__main__':
+    main()

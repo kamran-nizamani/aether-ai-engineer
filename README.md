@@ -20,3 +20,18 @@ See the [held-out source retrieval evaluation](docs/held-out-evaluation.md) for 
 The experimental `--selective` option asks for fewer, more specific evidence suggestions. It may
 abstain on real issues described without a distinctive source phrase. The
 default ranking is unchanged; see the evaluation before choosing a mode.
+
+### Verify source citations offline
+
+```sh
+python -m aether examples/sample --issue "shipping total" > aether-result.json
+python -m aether.provenance examples/sample aether-result.json --issue "shipping total"
+```
+
+`matched_terms` records whole-file and path ranking terms; `citation_terms`
+records only terms found on the cited lines. Each citation includes the
+SHA-256 of the original file bytes and the SHA-256 of its decoded line span
+re-encoded as UTF-8, preserving line endings. The verifier checks the local
+snapshot, exact bounds, hashes and terms without reranking or running source.
+It does not validate that the citation explains a bug or that a fix works.
+A legitimate abstention can verify with zero citations.

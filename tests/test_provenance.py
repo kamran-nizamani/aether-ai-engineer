@@ -1,0 +1,82 @@
+import copy
+from hashlib import sha256
+import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+from aether.__main__ import plan, snapshot, terms
+from aether.provenance import verify
+
+
+class ProvenanceTest(unittest.TestCase):
+    def setUp(self):
+        local = TemporaryDirectory()
+        self.addCleanup(local.cleanup)
+        self.root = Path(local.name)
+        self.source = self.root / 'orders.py'
+        self.anchor = b'def shipping_rate(order):\r\n    return order.total\r\n'
+        self.source.write_bytes(self.anchor + b'\r\ndef parcel_mass(order):\r\n    return order.weight\r\n')
+        self.issue = 'shipping weight'
+        self.result = plan(self.root, self.issue)
+
+    def verify(self, result):
+        return verify(snapshot(self.root), self.issue, result, terms)
+
+    def test_file_match_outside_span_does_not_become_citation_term(self):
+        row = self.result['evidence'][0]
+        self.assertEqual((row['start_line'], row['end_line']), (1, 2))
+        self.assertEqual(row['matched_terms'], ['shipping', 'weight'])
+        self.assertEqual(row['citation_terms'], ['shipping'])
+        self.assertEqual(row['span_sha256'], sha256(self.anchor).hexdigest())
+        self.assertEqual(row['file_sha256'], sha256(self.source.read_bytes()).hexdigest())
+        self.assertEqual(self.verify(self.result), {'status': 'verified', 'citations': 1})
+
+    def test_tampered_path_bounds_terms_and_hashes_rejected(self):
+        for key, value in (('path', '../orders.py'), ('end_line', 99),
+                           ('start_line', True), ('end_line', 3),
+                           ('citation_terms', ['shipping', 'weight']),
+                           ('span_sha256', '0' * 64), ('file_sha256', '0' * 64)):
+            with self.subTest(key=key, value=value):
+                changed = copy.deepcopy(self.result)
+                changed['evidence'][0][key] = value
+                with self.assertRaises(ValueError):
+                    self.verify(changed)
+        self.source.write_bytes(self.source.read_bytes().replace(b'weight', b'mass'))
+        with self.assertRaisesRegex(ValueError, 'snapshot digest mismatch'):
+            self.verify(self.result)
+
+    def test_end_to_end_via_both_cli_entrypoints(self):
+        issued = subprocess.run([sys.executable, '-m', 'aether', str(self.root), '--issue', self.issue],
+                                check=True, capture_output=True, text=True)
+        result_file = self.root / 'result.json'
+        result_file.write_text(issued.stdout)
+        command = [sys.executable, '-m', 'aether.provenance', str(self.root),
+                   str(result_file), '--issue', self.issue]
+        proc = subprocess.run(command, check=True, capture_output=True, text=True)
+        self.assertEqual(json.loads(proc.stdout), {'status': 'verified', 'citations': 1})
+        result_file.write_text(issued.stdout.replace('"shipping"', '"forged"'))
+        proc = subprocess.run(command, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn('citation_terms mismatch', proc.stderr)
+
+    def test_form_feed_is_not_a_python_line_break(self):
+        self.source.write_text('# harmless\fcomment\ndef shipping(): return 1\n')
+        result = plan(self.root, 'shipping')
+        row = result['evidence'][0]
+        self.assertEqual(row['start_line'], 2)
+        self.assertEqual(row['citation_terms'], ['shipping'])
+        self.assertEqual(row['span_sha256'], sha256(b'def shipping(): return 1\n').hexdigest())
+        self.assertEqual(verify(snapshot(self.root), 'shipping', result, terms)['citations'], 1)
+
+    def test_abstention_verifies_without_a_citation(self):
+        issue = 'zzzz unrelated vocabulary'
+        result = plan(self.root, issue)
+        self.assertEqual(verify(snapshot(self.root), issue, result, terms),
+                         {'status': 'verified', 'citations': 0})
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -10,6 +10,8 @@ import re
 import tokenize
 from collections import Counter
 
+from aether.provenance import cite, snapshot_digest, source_lines
+
 SKIP = {'.git', '.venv', '__pycache__', 'node_modules', 'build', 'dist'}
 STOP = set('a an and are as at be by can for from have i in is it of on or should the to was when will with'.split())
 MAX_FILES, MAX_BYTES = 1000, 384_000
@@ -63,13 +65,14 @@ def plan(root, issue, mode='hybrid', limit=5, *, selective=False):
     files = snapshot(root)
     index = [(path, source, terms(source) | terms(path)) for path, source, _ in files]
     frequencies = Counter(term for _, _, words in index for term in words & query)
+    by_path = {path: (source, digest) for path, source, digest in files}
     ranked = []
     filtered_count = 0
     for path, source, words in index:
         matches = words & query
         if not matches:
             continue
-        lines = source.splitlines()
+        lines = source_lines(source)
         anchors = [(sum(1 / frequencies[t] for t in terms(line) & matches), i)
                    for i, line in enumerate(lines, start=1)]
         best_score, line = max(anchors, key=lambda x: (x[0], -x[1]), default=(0, 1))
@@ -99,9 +102,12 @@ def plan(root, issue, mode='hybrid', limit=5, *, selective=False):
         ranked.append((score, {'path': path, 'start_line': line, 'end_line': end,
                                'symbol': symbol, 'matched_terms': sorted(matches)}))
     evidence = [item for _, item in sorted(ranked, key=lambda row: (-row[0], row[1]['path']))[:limit]]
-    manifest = json.dumps([(path, digest) for path, _, digest in files], separators=(',', ':'))
+    for row in evidence:
+        source, file_digest = by_path[row['path']]
+        row.update(cite(source_lines(source), row['start_line'], row['end_line'],
+                        file_digest, query, terms))
     result = {
-        'snapshot_sha256': hashlib.sha256(manifest.encode()).hexdigest(),
+        'snapshot_sha256': snapshot_digest(files),
         'mode': mode,
         'status': 'review' if evidence else 'insufficient_evidence',
         'evidence': evidence,
