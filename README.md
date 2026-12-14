@@ -19,7 +19,11 @@ See the [held-out source retrieval evaluation](docs/held-out-evaluation.md) for 
 
 The experimental `--selective` option asks for fewer, more specific evidence suggestions. It may
 abstain on real issues described without a distinctive source phrase. The
-default ranking is unchanged; see the evaluation before choosing a mode.
+default ranking is unchanged; see the evaluation before choosing a mode. The separate experimental
+`--anchored` rule also accepts a less rare second term, and can switch to a
+specific source line when the selected symbol is too broad. See the
+[development-only comparison](docs/selective-evaluation.md#less-strict-anchor-rule)
+before using either flag as an evidence filter.
 
 ### Verify source citations offline
 

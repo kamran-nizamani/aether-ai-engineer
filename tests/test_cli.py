@@ -82,6 +82,46 @@ class TriageTest(unittest.TestCase):
         self.assertEqual(data['evidence'][0]['symbol'], 'shipping_total')
         self.assertIsNone(data['selection']['reason'])
 
+    def test_anchored_falls_back_from_symbol_to_cited_line(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'shipping.py').write_text(
+                'def shipping_price(order):\n    return order.shipping + order.weight\n')
+            self.assertEqual(plan(root, 'shipping weight')['evidence'][0]['symbol'],
+                             'shipping_price')
+            self.assertFalse(plan(root, 'shipping weight', selective=True)['evidence'])
+            result = plan(root, 'shipping weight', anchored=True)
+            self.assertEqual(result['selection']['policy'], 'one_rare_plus_coterm_in_anchor_v1')
+            row = result['evidence'][0]
+            self.assertEqual((row['start_line'], row['end_line'], row['symbol']), (2, 2, None))
+            self.assertEqual(row['citation_terms'], ['shipping', 'weight'])
+
+    def test_anchored_needs_rare_term_and_distinct_coterm(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'target.py').write_text('# shipping weight\n')
+            (root / 'another.py').write_text('# weight\n')
+            self.assertEqual(plan(root, 'shipping weight', anchored=True)['evidence'][0]['path'],
+                             'target.py')
+            self.assertFalse(plan(root, 'shipping weight', selective=True)['evidence'])
+            self.assertFalse(plan(root, 'shipping shipping', anchored=True)['evidence'])
+            (root / 'another.py').write_text('# shipping weight\n')
+            self.assertFalse(plan(root, 'shipping weight', anchored=True)['evidence'])
+            (root / 'another.py').write_text('# unrelated\n')
+            (root / 'target.py').write_text('# shipping\n# weight\n')
+            self.assertFalse(plan(root, 'shipping weight', anchored=True)['evidence'])
+
+    def test_anchored_cli_uses_existing_schema_and_rejects_conflicting_flags(self):
+        command = [sys.executable, '-m', 'aether', 'examples/sample',
+                   '--issue', 'shipping total rounds weight price', '--anchored']
+        result = subprocess.run(command, check=True, capture_output=True, text=True)
+        data = json.loads(result.stdout)
+        self.assertEqual(data['status'], 'review')
+        self.assertEqual(data['schema_version'], 1)
+        self.assertFalse(data['tests_executed'])
+        result = subprocess.run(command + ['--selective'], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+
     def test_invalid_limit_uses_cli_error(self):
         result = subprocess.run([sys.executable, '-m', 'aether', 'examples/sample',
                                  '--issue', 'shipping', '--limit', '0'],

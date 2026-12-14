@@ -31,3 +31,26 @@ On first-set Astropy and Sphinx positives, lexical top five was 9/10 before
 and 4/10 after filtering; hybrid was 8/10 before and 2/10 after. We recorded no
 negative examples for the first set. The checked-in selective results contain
 per-case decisions for both sets.
+
+## Less strict anchor rule
+
+`--anchored` retains a candidate when its selected source line or AST symbol
+contains two distinct query terms, including at least one locally rare term
+(the same 10% frequency cutoff as `--selective`, with a one-file minimum).
+If the chosen anchor fails, the rule checks other lines in the same file and
+cites the highest-scoring qualifying line, breaking ties by earliest line.
+A match on another line, in the path alone, or consisting of the same term
+twice does not qualify. If nothing qualifies, it abstains. File scoring is
+still baseline scoring, and neither the default nor the old filter changes.
+The rule is a vocabulary heuristic, not confidence that a file explains a bug.
+
+Reproduce the development-only comparison:
+
+```sh
+python -m evaluation.prepare DEV_SNAPSHOTS
+python evaluation/selective.py DEV_SNAPSHOTS --set first --include-anchored
+python evaluation/selective.py DEV_SNAPSHOTS --set second --include-anchored
+```
+
+This does not read or score the frozen final holdout. No acceptance claim or
+default change is warranted until independent scoring.

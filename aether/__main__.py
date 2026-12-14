@@ -61,7 +61,16 @@ def has_specific_anchor(query, frequencies, file_count, anchor):
     return sum(0 < frequencies[t] <= rare_limit for t in query & terms(anchor)) >= 2
 
 
-def plan(root, issue, mode='hybrid', limit=5, *, selective=False):
+def has_supported_anchor(query, frequencies, file_count, anchor):
+    '''Require two distinct matches together, at least one locally rare.'''
+    matched = query & terms(anchor)
+    rare_limit = max(1, file_count // 10)
+    return len(matched) >= 2 and any(0 < frequencies[t] <= rare_limit for t in matched)
+
+
+def plan(root, issue, mode='hybrid', limit=5, *, selective=False, anchored=False):
+    if selective and anchored:
+        raise ValueError('selective and anchored are mutually exclusive')
     query = terms(issue)
     files = snapshot(root)
     index = [(path, source, terms(source) | terms(path)) for path, source, _ in files]
@@ -99,6 +108,19 @@ def plan(root, issue, mode='hybrid', limit=5, *, selective=False):
         if selective and not has_specific_anchor(query, frequencies, len(files), anchor):
             filtered_count += 1
             continue
+        if anchored and not has_supported_anchor(query, frequencies, len(files), anchor):
+            supported = (
+                (score, index) for score, index in anchors
+                if score and has_supported_anchor(query, frequencies, len(files), lines[index - 1])
+            )
+            fallback = max(supported, key=lambda item: (item[0], -item[1]), default=None)
+            if fallback is None:
+                filtered_count += 1
+                continue
+            # Keep baseline file ordering; cite the exact qualifying line,
+            # not the symbol that failed the gate.
+            line = end = fallback[1]
+            symbol = None
         score = sum(1 / frequencies[t] for t in matches) + 2 * bonus
         ranked.append((score, {'path': path, 'start_line': line, 'end_line': end,
                                'symbol': symbol, 'matched_terms': sorted(matches)}))
@@ -118,9 +140,10 @@ def plan(root, issue, mode='hybrid', limit=5, *, selective=False):
                           'Run neighboring behavior tests after the fix.'] if evidence else []),
         'tests_executed': False,
     }
-    if selective:
+    if selective or anchored:
         result['selection'] = {
-            'policy': 'two_rare_terms_in_anchor',
+            'policy': ('one_rare_plus_coterm_in_anchor_v1' if anchored
+                       else 'two_rare_terms_in_anchor'),
             'filtered_candidates': filtered_count,
             'reason': ('no_specific_anchor' if filtered_count else 'no_matching_source')
             if not evidence else None,
@@ -134,15 +157,19 @@ def main(argv=None):
     parser.add_argument('--issue', required=True)
     parser.add_argument('--mode', choices=['lexical', 'hybrid'], default='hybrid')
     parser.add_argument('--limit', type=int, choices=range(1, 6), default=5)
-    parser.add_argument('--selective', action='store_true',
+    gate = parser.add_mutually_exclusive_group()
+    gate.add_argument('--selective', action='store_true',
                         help='experimental: only surface candidates with a specific source anchor')
+    gate.add_argument('--anchored', action='store_true',
+                      help='experimental: require two terms together, including one locally rare')
     args = parser.parse_args(argv)
     if not args.source.is_dir() or args.source.is_symlink():
         parser.error('source must be a local directory, not a symlink')
     if not args.issue.strip() or len(args.issue) > 16_000:
         parser.error('issue must contain between 1 and 16,000 characters')
     try:
-        result = plan(args.source, args.issue, args.mode, args.limit, selective=args.selective)
+        result = plan(args.source, args.issue, args.mode, args.limit, selective=args.selective,
+                      anchored=args.anchored)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2))
