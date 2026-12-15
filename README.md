@@ -52,3 +52,10 @@ are allowed; version 1 will keep its required fields and types. The verifier
 rejects unversioned/malformed or unsupported results with CLI exit code 2;
 rerun older plans to regenerate versioned JSON. A valid abstention remains a
 successful plan (exit code 0), not missing data.
+
+### Offline workflow and limits
+
+See [reviewing an issue offline](docs/offline-review.md) for a worked
+plan/verify example and known failure cases. The
+[resource benchmark](docs/resource-limits.md) checks the CLI's exact input
+limits without executing source or ranking the held-out corpus.

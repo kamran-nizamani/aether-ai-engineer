@@ -1,0 +1,334 @@
+{
+  "source_baseline_commit": "36e40d900ebbb359857c72d543b4eddd048416d8",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "python": "3.12.16",
+  "mode": "hybrid",
+  "scope": "Linux cloud; fresh processes; disk cache not controlled; synthetic inputs",
+  "scenarios": [
+    {
+      "case": "file_count_exact",
+      "files": 1000,
+      "raw_bytes": 50000,
+      "query": "quasar nebula",
+      "repeats": [
+        {
+          "exit": 0,
+          "wall_ms": 98.761,
+          "peak_rss_bytes": 14680064,
+          "output_digest": "5104a6c6e7f68d5f9ba95cfa33ad8e2fae6ce6904dc2c57e2339d56cf43eb944",
+          "stderr": [],
+          "status": "insufficient_evidence"
+        },
+        {
+          "exit": 0,
+          "wall_ms": 122.016,
+          "peak_rss_bytes": 14680064,
+          "output_digest": "5104a6c6e7f68d5f9ba95cfa33ad8e2fae6ce6904dc2c57e2339d56cf43eb944",
+          "stderr": [],
+          "status": "insufficient_evidence"
+        },
+        {
+          "exit": 0,
+          "wall_ms": 101.851,
+          "peak_rss_bytes": 14680064,
+          "output_digest": "5104a6c6e7f68d5f9ba95cfa33ad8e2fae6ce6904dc2c57e2339d56cf43eb944",
+          "stderr": [],
+          "status": "insufficient_evidence"
+        }
+      ],
+      "wall_ms_median": 101.851,
+      "peak_rss_bytes_max": 14680064
+    },
+    {
+      "case": "file_count_exact",
+      "files": 1000,
+      "raw_bytes": 50000,
+      "query": "visible widget",
+      "repeats": [
+        {
+          "exit": 0,
+          "wall_ms": 119.849,
+          "peak_rss_bytes": 14942208,
+          "output_digest": "da0a254823cb7e4426f459b7272ed6145b9e3437163f2ec8bbd3e6b9ab4f7328",
+          "stderr": [],
+          "status": "review"
+        },
+        {
+          "exit": 0,
+          "wall_ms": 127.222,
+          "peak_rss_bytes": 14942208,
+          "output_digest": "da0a254823cb7e4426f459b7272ed6145b9e3437163f2ec8bbd3e6b9ab4f7328",
+          "stderr": [],
+          "status": "review"
+        },
+        {
+          "exit": 0,
+          "wall_ms": 133.595,
+          "peak_rss_bytes": 14942208,
+          "output_digest": "da0a254823cb7e4426f459b7272ed6145b9e3437163f2ec8bbd3e6b9ab4f7328",
+          "stderr": [],
+          "status": "review"
+        }
+      ],
+      "wall_ms_median": 127.222,
+      "peak_rss_bytes_max": 14942208
+    },
+    {
+      "case": "file_count_plus_one",
+      "files": 1001,
+      "raw_bytes": 50050,
+      "query": "visible widget",
+      "repeats": [
+        {
+          "exit": 2,
+          "wall_ms": 94.012,
+          "peak_rss_bytes": 14942208,
+          "output_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": [
+            "__main__.py: error: Source snapshot exceeds 1,000 Python files"
+          ],
+          "status": null
+        },
+        {
+          "exit": 2,
+          "wall_ms": 82.06,
+          "peak_rss_bytes": 14942208,
+          "output_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": [
+            "__main__.py: error: Source snapshot exceeds 1,000 Python files"
+          ],
+          "status": null
+        },
+        {
+          "exit": 2,
+          "wall_ms": 76.355,
+          "peak_rss_bytes": 14942208,
+          "output_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": [
+            "__main__.py: error: Source snapshot exceeds 1,000 Python files"
+          ],
+          "status": null
+        }
+      ],
+      "wall_ms_median": 82.06,
+      "peak_rss_bytes_max": 14942208
+    },
+    {
+      "case": "file_bytes_exact",
+      "files": 1,
+      "raw_bytes": 384000,
+      "query": "quasar nebula",
+      "repeats": [
+        {
+          "exit": 0,
+          "wall_ms": 54.033,
+          "peak_rss_bytes": 16371712,
+          "output_digest": "12ce8a38170a93339374a99ad26d40147676b0c6517df7fb561982fec81e6926",
+          "stderr": [],
+          "status": "insufficient_evidence"
+        },
+        {
+          "exit": 0,
+          "wall_ms": 75.306,
+          "peak_rss_bytes": 16437248,
+          "output_digest": "12ce8a38170a93339374a99ad26d40147676b0c6517df7fb561982fec81e6926",
+          "stderr": [],
+          "status": "insufficient_evidence"
+        },
+        {
+          "exit": 0,
+          "wall_ms": 60.419,
+          "peak_rss_bytes": 16437248,
+          "output_digest": "12ce8a38170a93339374a99ad26d40147676b0c6517df7fb561982fec81e6926",
+          "stderr": [],
+          "status": "insufficient_evidence"
+        }
+      ],
+      "wall_ms_median": 60.419,
+      "peak_rss_bytes_max": 16437248
+    },
+    {
+      "case": "file_bytes_exact",
+      "files": 1,
+      "raw_bytes": 384000,
+      "query": "visible widget",
+      "repeats": [
+        {
+          "exit": 0,
+          "wall_ms": 72.077,
+          "peak_rss_bytes": 16502784,
+          "output_digest": "e790146072812505c259ee3109f291d82733d00d21601974b98abced9cdac4c3",
+          "stderr": [],
+          "status": "review"
+        },
+        {
+          "exit": 0,
+          "wall_ms": 79.762,
+          "peak_rss_bytes": 16510976,
+          "output_digest": "e790146072812505c259ee3109f291d82733d00d21601974b98abced9cdac4c3",
+          "stderr": [],
+          "status": "review"
+        },
+        {
+          "exit": 0,
+          "wall_ms": 74.271,
+          "peak_rss_bytes": 16531456,
+          "output_digest": "e790146072812505c259ee3109f291d82733d00d21601974b98abced9cdac4c3",
+          "stderr": [],
+          "status": "review"
+        }
+      ],
+      "wall_ms_median": 74.271,
+      "peak_rss_bytes_max": 16531456
+    },
+    {
+      "case": "file_bytes_plus_one",
+      "files": 1,
+      "raw_bytes": 384001,
+      "query": "visible widget",
+      "repeats": [
+        {
+          "exit": 2,
+          "wall_ms": 43.051,
+          "peak_rss_bytes": 14942208,
+          "output_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": [
+            "__main__.py: error: Python file exceeds size limit: module_0000.py"
+          ],
+          "status": null
+        },
+        {
+          "exit": 2,
+          "wall_ms": 67.241,
+          "peak_rss_bytes": 14942208,
+          "output_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": [
+            "__main__.py: error: Python file exceeds size limit: module_0000.py"
+          ],
+          "status": null
+        },
+        {
+          "exit": 2,
+          "wall_ms": 49.141,
+          "peak_rss_bytes": 14942208,
+          "output_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": [
+            "__main__.py: error: Python file exceeds size limit: module_0000.py"
+          ],
+          "status": null
+        }
+      ],
+      "wall_ms_median": 49.141,
+      "peak_rss_bytes_max": 14942208
+    },
+    {
+      "case": "snapshot_bytes_exact",
+      "files": 256,
+      "raw_bytes": 33554432,
+      "query": "quasar nebula",
+      "repeats": [
+        {
+          "exit": 0,
+          "wall_ms": 1406.549,
+          "peak_rss_bytes": 47439872,
+          "output_digest": "1e6517ccb9ea29520da39f2be7e4fcf3e8a34886982c5d90b0d2a7dccf8310b8",
+          "stderr": [],
+          "status": "insufficient_evidence"
+        },
+        {
+          "exit": 0,
+          "wall_ms": 1220.72,
+          "peak_rss_bytes": 47448064,
+          "output_digest": "1e6517ccb9ea29520da39f2be7e4fcf3e8a34886982c5d90b0d2a7dccf8310b8",
+          "stderr": [],
+          "status": "insufficient_evidence"
+        },
+        {
+          "exit": 0,
+          "wall_ms": 1061.119,
+          "peak_rss_bytes": 47194112,
+          "output_digest": "1e6517ccb9ea29520da39f2be7e4fcf3e8a34886982c5d90b0d2a7dccf8310b8",
+          "stderr": [],
+          "status": "insufficient_evidence"
+        }
+      ],
+      "wall_ms_median": 1220.72,
+      "peak_rss_bytes_max": 47448064
+    },
+    {
+      "case": "snapshot_bytes_exact",
+      "files": 256,
+      "raw_bytes": 33554432,
+      "query": "visible widget",
+      "repeats": [
+        {
+          "exit": 0,
+          "wall_ms": 3228.152,
+          "peak_rss_bytes": 48353280,
+          "output_digest": "5548ee8d047879db19ba3fdb5940317304b6892bebc3f9c938cf2ced0e825608",
+          "stderr": [],
+          "status": "review"
+        },
+        {
+          "exit": 0,
+          "wall_ms": 3262.678,
+          "peak_rss_bytes": 48357376,
+          "output_digest": "5548ee8d047879db19ba3fdb5940317304b6892bebc3f9c938cf2ced0e825608",
+          "stderr": [],
+          "status": "review"
+        },
+        {
+          "exit": 0,
+          "wall_ms": 3249.367,
+          "peak_rss_bytes": 48320512,
+          "output_digest": "5548ee8d047879db19ba3fdb5940317304b6892bebc3f9c938cf2ced0e825608",
+          "stderr": [],
+          "status": "review"
+        }
+      ],
+      "wall_ms_median": 3249.367,
+      "peak_rss_bytes_max": 48357376
+    },
+    {
+      "case": "snapshot_bytes_plus_one",
+      "files": 256,
+      "raw_bytes": 33554433,
+      "query": "visible widget",
+      "repeats": [
+        {
+          "exit": 2,
+          "wall_ms": 181.631,
+          "peak_rss_bytes": 45875200,
+          "output_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": [
+            "__main__.py: error: Source snapshot exceeds 32 MiB"
+          ],
+          "status": null
+        },
+        {
+          "exit": 2,
+          "wall_ms": 206.49,
+          "peak_rss_bytes": 45875200,
+          "output_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": [
+            "__main__.py: error: Source snapshot exceeds 32 MiB"
+          ],
+          "status": null
+        },
+        {
+          "exit": 2,
+          "wall_ms": 190.402,
+          "peak_rss_bytes": 45875200,
+          "output_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": [
+            "__main__.py: error: Source snapshot exceeds 32 MiB"
+          ],
+          "status": null
+        }
+      ],
+      "wall_ms_median": 190.402,
+      "peak_rss_bytes_max": 45875200
+    }
+  ]
+}
