@@ -44,6 +44,20 @@ twice does not qualify. If nothing qualifies, it abstains. File scoring is
 still baseline scoring, and neither the default nor the old filter changes.
 The rule is a vocabulary heuristic, not confidence that a file explains a bug.
 
+In hybrid mode, a named long option such as `--fixtures` can additionally
+qualify through an exact string argument to a syntactically matching
+`add_argument` or `addoption` call. The citation points at the argument,
+not a mention in a comment or a longer option with the same prefix. This
+does not resolve the callee, verify a particular parser, or diagnose behavior.
+Lexical mode, the defaults and the older selective rule do not use this fallback.
+
+On the same two **development** sets, the option fallback recovered the expected
+fixture-listing file on one formerly missed case. It retained 12/15 of the
+same baseline top-five hits (previously 11/15), with 13 top-five hits in total
+and 0/6 false reviews on the existing negatives. This is not the final
+acceptance result: these cases informed the change and the negative set is
+too small for release acceptance.
+
 Reproduce the development-only comparison:
 
 ```sh

@@ -11,6 +11,7 @@ import tokenize
 from collections import Counter
 
 from aether.contract import SCHEMA_VERSION
+from aether.explicit import requested_flags, option_anchors
 from aether.provenance import cite, snapshot_digest, source_lines
 
 SKIP = {'.git', '.venv', '__pycache__', 'node_modules', 'build', 'dist'}
@@ -72,6 +73,7 @@ def plan(root, issue, mode='hybrid', limit=5, *, selective=False, anchored=False
     if selective and anchored:
         raise ValueError('selective and anchored are mutually exclusive')
     query = terms(issue)
+    flags = requested_flags(issue) if anchored and mode == "hybrid" else set()
     files = snapshot(root)
     index = [(path, source, terms(source) | terms(path)) for path, source, _ in files]
     frequencies = Counter(term for _, _, words in index for term in words & query)
@@ -89,6 +91,7 @@ def plan(root, issue, mode='hybrid', limit=5, *, selective=False, anchored=False
         if not best_score:
             continue
         end, symbol, bonus = line, None, 0.0
+        exact = []
         if mode == 'hybrid':
             try:
                 tree = ast.parse(source)
@@ -96,6 +99,8 @@ def plan(root, issue, mode='hybrid', limit=5, *, selective=False, anchored=False
                 tree = None
             candidates = []
             if tree:
+                if flags:
+                    exact = option_anchors(tree, flags)
                 for node in ast.walk(tree):
                     if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
                         score = sum(1 / frequencies[t] for t in terms(node.name) & matches)
@@ -114,13 +119,15 @@ def plan(root, issue, mode='hybrid', limit=5, *, selective=False, anchored=False
                 if score and has_supported_anchor(query, frequencies, len(files), lines[index - 1])
             )
             fallback = max(supported, key=lambda item: (item[0], -item[1]), default=None)
-            if fallback is None:
+            if fallback is not None:
+                line = end = fallback[1]
+                symbol = None
+            elif exact:
+                line, end = min(exact)
+                symbol = None
+            else:
                 filtered_count += 1
                 continue
-            # Keep baseline file ordering; cite the exact qualifying line,
-            # not the symbol that failed the gate.
-            line = end = fallback[1]
-            symbol = None
         score = sum(1 / frequencies[t] for t in matches) + 2 * bonus
         ranked.append((score, {'path': path, 'start_line': line, 'end_line': end,
                                'symbol': symbol, 'matched_terms': sorted(matches)}))
@@ -142,7 +149,9 @@ def plan(root, issue, mode='hybrid', limit=5, *, selective=False, anchored=False
     }
     if selective or anchored:
         result['selection'] = {
-            'policy': ('one_rare_plus_coterm_in_anchor_v1' if anchored
+            'policy': ('one_rare_plus_coterm_or_registered_option_v2'
+                       if anchored and mode == 'hybrid' and flags
+                       else 'one_rare_plus_coterm_in_anchor_v1' if anchored
                        else 'two_rare_terms_in_anchor'),
             'filtered_candidates': filtered_count,
             'reason': ('no_specific_anchor' if filtered_count else 'no_matching_source')
