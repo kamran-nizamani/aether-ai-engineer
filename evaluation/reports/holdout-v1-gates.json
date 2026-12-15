@@ -1,0 +1,58 @@
+{
+  "status": "fail",
+  "thresholds": {
+    "min_retention": "4/5",
+    "max_false_review_rate": "1/4",
+    "min_baseline_hits": 10,
+    "min_negatives": 12
+  },
+  "top5": {
+    "baseline": 12,
+    "candidate": 13,
+    "retained": 11,
+    "lost": 1,
+    "gained": 2
+  },
+  "retention": {
+    "numerator": 11,
+    "denominator": 12,
+    "rate": 0.916667
+  },
+  "coverage": {
+    "baseline": {
+      "numerator": 26,
+      "denominator": 26,
+      "rate": 1.0
+    },
+    "candidate": {
+      "numerator": 25,
+      "denominator": 26,
+      "rate": 0.961538
+    }
+  },
+  "negative_review_rate": {
+    "numerator": 5,
+    "denominator": 12,
+    "rate": 0.416667
+  },
+  "negative_control_transitions": {
+    "removed": [
+      "numpy-1.24.4-control-01",
+      "numpy-1.24.4-control-02",
+      "numpy-1.24.4-control-03",
+      "seaborn-0.12.2-control-01",
+      "seaborn-0.12.2-control-02",
+      "seaborn-0.12.2-control-03",
+      "seaborn-0.12.2-control-04"
+    ],
+    "unchanged_review": [
+      "numpy-1.24.4-control-04",
+      "numpy-1.24.4-control-05",
+      "numpy-1.24.4-control-06",
+      "seaborn-0.12.2-control-05",
+      "seaborn-0.12.2-control-06"
+    ],
+    "unchanged_abstention": [],
+    "introduced": []
+  }
+}

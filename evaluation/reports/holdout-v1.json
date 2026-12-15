@@ -1,0 +1,784 @@
+{
+  "hybrid": {
+    "negative_kinds": {
+      "numpy-1.24.4-control-01": "unrelated",
+      "numpy-1.24.4-control-02": "unrelated",
+      "numpy-1.24.4-control-03": "unrelated",
+      "numpy-1.24.4-control-04": "same_domain",
+      "numpy-1.24.4-control-05": "same_domain",
+      "numpy-1.24.4-control-06": "same_domain",
+      "seaborn-0.12.2-control-01": "unrelated",
+      "seaborn-0.12.2-control-02": "unrelated",
+      "seaborn-0.12.2-control-03": "unrelated",
+      "seaborn-0.12.2-control-04": "same_domain",
+      "seaborn-0.12.2-control-05": "same_domain",
+      "seaborn-0.12.2-control-06": "same_domain"
+    },
+    "negative_paths": {
+      "numpy-1.24.4-control-01": [
+        "lib/tests/test_function_base.py",
+        "ma/core.py",
+        "core/_add_newdocs.py",
+        "core/code_generators/ufunc_docstrings.py",
+        "core/fromnumeric.py"
+      ],
+      "numpy-1.24.4-control-02": [
+        "core/fromnumeric.py",
+        "lib/format.py",
+        "distutils/fcompiler/__init__.py",
+        "array_api/tests/test_array_object.py",
+        "lib/tests/test_function_base.py"
+      ],
+      "numpy-1.24.4-control-03": [
+        "f2py/rules.py",
+        "f2py/tests/test_f2py2e.py",
+        "ma/tests/test_subclassing.py",
+        "lib/tests/test_regression.py",
+        "lib/utils.py"
+      ],
+      "numpy-1.24.4-control-04": [
+        "core/_add_newdocs.py",
+        "lib/recfunctions.py",
+        "lib/tests/test_recfunctions.py",
+        "core/tests/test_multiarray.py",
+        "distutils/misc_util.py"
+      ],
+      "numpy-1.24.4-control-05": [
+        "random/tests/test_generator_mt19937_regressions.py",
+        "random/tests/test_randomstate_regression.py",
+        "random/tests/test_regression.py",
+        "f2py/crackfortran.py",
+        "distutils/system_info.py"
+      ],
+      "numpy-1.24.4-control-06": [
+        "core/_add_newdocs.py",
+        "ma/tests/test_core.py",
+        "core/einsumfunc.py",
+        "lib/tests/test_type_check.py",
+        "distutils/misc_util.py"
+      ],
+      "seaborn-0.12.2-control-01": [
+        "utils.py",
+        "_oldcore.py",
+        "_core/properties.py",
+        "categorical.py",
+        "_core/rules.py"
+      ],
+      "seaborn-0.12.2-control-02": [
+        "external/appdirs.py",
+        "utils.py",
+        "_core/plot.py",
+        "_oldcore.py",
+        "_statistics.py"
+      ],
+      "seaborn-0.12.2-control-03": [
+        "colors/xkcd_rgb.py",
+        "colors/crayons.py",
+        "_oldcore.py",
+        "categorical.py",
+        "distributions.py"
+      ],
+      "seaborn-0.12.2-control-04": [
+        "_oldcore.py",
+        "_core/plot.py",
+        "relational.py",
+        "_core/properties.py",
+        "_marks/line.py"
+      ],
+      "seaborn-0.12.2-control-05": [
+        "external/docscrape.py",
+        "categorical.py",
+        "distributions.py",
+        "_core/plot.py",
+        "_oldcore.py"
+      ],
+      "seaborn-0.12.2-control-06": [
+        "_core/data.py",
+        "categorical.py",
+        "distributions.py",
+        "external/kde.py",
+        "_core/scales.py"
+      ]
+    },
+    "negatives": {
+      "numpy-1.24.4-control-01": true,
+      "numpy-1.24.4-control-02": true,
+      "numpy-1.24.4-control-03": true,
+      "numpy-1.24.4-control-04": true,
+      "numpy-1.24.4-control-05": true,
+      "numpy-1.24.4-control-06": true,
+      "seaborn-0.12.2-control-01": true,
+      "seaborn-0.12.2-control-02": true,
+      "seaborn-0.12.2-control-03": true,
+      "seaborn-0.12.2-control-04": true,
+      "seaborn-0.12.2-control-05": true,
+      "seaborn-0.12.2-control-06": true
+    },
+    "positives": [
+      {
+        "id": "matplotlib__matplotlib-22711",
+        "retrieved_paths": [
+          "widgets.py",
+          "tests/test_widgets.py",
+          "pyplot.py",
+          "figure.py",
+          "_animation_data.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "matplotlib__matplotlib-22835",
+        "retrieved_paths": [
+          "cm.py",
+          "colors.py",
+          "tests/test_image.py",
+          "tests/test_colorbar.py",
+          "image.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "matplotlib__matplotlib-23299",
+        "retrieved_paths": [
+          "widgets.py",
+          "pyplot.py",
+          "backends/backend_pdf.py",
+          "_pylab_helpers.py",
+          "figure.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "matplotlib__matplotlib-23964",
+        "retrieved_paths": [
+          "tests/test_ticker.py",
+          "pyplot.py",
+          "figure.py",
+          "backends/backend_pgf.py",
+          "_api/deprecation.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "matplotlib__matplotlib-23987",
+        "retrieved_paths": [
+          "figure.py",
+          "pyplot.py",
+          "layout_engine.py",
+          "backend_bases.py",
+          "_constrained_layout.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "matplotlib__matplotlib-24149",
+        "retrieved_paths": [
+          "axes/_axes.py",
+          "axes/_base.py",
+          "tests/test_axes.py",
+          "axis.py",
+          "tests/test_collections.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "matplotlib__matplotlib-25079",
+        "retrieved_paths": [
+          "axes/_base.py",
+          "backends/backend_pgf.py",
+          "layout_engine.py",
+          "tests/test_afm.py",
+          "axes/_axes.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "matplotlib__matplotlib-25433",
+        "retrieved_paths": [
+          "widgets.py",
+          "tests/test_widgets.py",
+          "pyplot.py",
+          "animation.py",
+          "tests/test_figure.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "matplotlib__matplotlib-25442",
+        "retrieved_paths": [
+          "widgets.py",
+          "dviread.py",
+          "rcsetup.py",
+          "tests/test_widgets.py",
+          "tests/test_api.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "matplotlib__matplotlib-26011",
+        "retrieved_paths": [
+          "tests/test_axes.py",
+          "axes/_base.py",
+          "axis.py",
+          "backend_bases.py",
+          "projections/polar.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "pydata__xarray-4094",
+        "retrieved_paths": [
+          "tests/test_dataarray.py",
+          "tests/test_combine.py",
+          "tests/test_dataset.py",
+          "tests/test_dask.py",
+          "core/dataarray.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "pydata__xarray-4493",
+        "retrieved_paths": [
+          "core/utils.py",
+          "core/dataset.py",
+          "core/groupby.py",
+          "core/resample.py",
+          "core/missing.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "pydata__xarray-5131",
+        "retrieved_paths": [
+          "tests/test_accessor_str.py",
+          "coding/cftimeindex.py",
+          "core/duck_array_ops.py",
+          "core/formatting.py",
+          "core/accessor_str.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "scikit-learn__scikit-learn-10297",
+        "retrieved_paths": [
+          "tests/test_kernel_ridge.py",
+          "cluster/bicluster.py",
+          "linear_model/ridge.py",
+          "linear_model/tests/test_ridge.py",
+          "metrics/tests/test_common.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "scikit-learn__scikit-learn-10508",
+        "retrieved_paths": [
+          "metrics/tests/test_classification.py",
+          "preprocessing/data.py",
+          "preprocessing/label.py",
+          "ensemble/tests/test_bagging.py",
+          "preprocessing/tests/test_label.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "scikit-learn__scikit-learn-11040",
+        "retrieved_paths": [
+          "impute.py",
+          "cluster/k_means_.py",
+          "neighbors/approximate.py",
+          "neighbors/base.py",
+          "neighbors/tests/test_approximate.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "scikit-learn__scikit-learn-12471",
+        "retrieved_paths": [
+          "preprocessing/tests/test_encoders.py",
+          "preprocessing/_encoders.py",
+          "datasets/tests/test_base.py",
+          "preprocessing/label.py",
+          "preprocessing/_discretization.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "scikit-learn__scikit-learn-13142",
+        "retrieved_paths": [
+          "mixture/bayesian_mixture.py",
+          "mixture/gaussian_mixture.py",
+          "mixture/tests/test_gaussian_mixture.py",
+          "mixture/tests/test_mixture.py",
+          "mixture/tests/test_bayesian_mixture.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "scikit-learn__scikit-learn-13584",
+        "retrieved_paths": [
+          "_config.py",
+          "utils/_pprint.py",
+          "externals/joblib/format_stack.py",
+          "ensemble/tests/test_bagging.py",
+          "gaussian_process/kernels.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "scikit-learn__scikit-learn-13779",
+        "retrieved_paths": [
+          "ensemble/voting.py",
+          "ensemble/bagging.py",
+          "ensemble/tests/test_voting.py",
+          "ensemble/__init__.py",
+          "ensemble/tests/test_bagging.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "scikit-learn__scikit-learn-14087",
+        "retrieved_paths": [
+          "cluster/tests/test_bicluster.py",
+          "linear_model/tests/test_logistic.py",
+          "model_selection/tests/test_search.py",
+          "linear_model/tests/test_passive_aggressive.py",
+          "cross_decomposition/tests/test_pls.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "scikit-learn__scikit-learn-14092",
+        "retrieved_paths": [
+          "neighbors/nca.py",
+          "neighbors/tests/test_nca.py",
+          "feature_extraction/tests/test_text.py",
+          "manifold/tests/test_t_sne.py",
+          "manifold/t_sne.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "scikit-learn__scikit-learn-14983",
+        "retrieved_paths": [
+          "decomposition/tests/test_nmf.py",
+          "metrics/_plot/roc_curve.py",
+          "cluster/tests/test_k_means.py",
+          "metrics/classification.py",
+          "utils/testing.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "scikit-learn__scikit-learn-15535",
+        "retrieved_paths": [
+          "datasets/_samples_generator.py",
+          "model_selection/_search.py",
+          "impute/tests/test_impute.py",
+          "utils/estimator_checks.py",
+          "cluster/_spectral.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "scikit-learn__scikit-learn-25570",
+        "retrieved_paths": [
+          "utils/validation.py",
+          "manifold/tests/test_t_sne.py",
+          "feature_selection/tests/test_rfe.py",
+          "cluster/_bisect_k_means.py",
+          "preprocessing/_encoders.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "scikit-learn__scikit-learn-25747",
+        "retrieved_paths": [
+          "model_selection/_validation.py",
+          "utils/_testing.py",
+          "pipeline.py",
+          "tests/test_pipeline.py",
+          "tests/test_multiclass.py"
+        ],
+        "review": true,
+        "top5": false
+      }
+    ]
+  },
+  "hybrid+anchored": {
+    "negative_kinds": {
+      "numpy-1.24.4-control-01": "unrelated",
+      "numpy-1.24.4-control-02": "unrelated",
+      "numpy-1.24.4-control-03": "unrelated",
+      "numpy-1.24.4-control-04": "same_domain",
+      "numpy-1.24.4-control-05": "same_domain",
+      "numpy-1.24.4-control-06": "same_domain",
+      "seaborn-0.12.2-control-01": "unrelated",
+      "seaborn-0.12.2-control-02": "unrelated",
+      "seaborn-0.12.2-control-03": "unrelated",
+      "seaborn-0.12.2-control-04": "same_domain",
+      "seaborn-0.12.2-control-05": "same_domain",
+      "seaborn-0.12.2-control-06": "same_domain"
+    },
+    "negative_paths": {
+      "numpy-1.24.4-control-01": [],
+      "numpy-1.24.4-control-02": [],
+      "numpy-1.24.4-control-03": [],
+      "numpy-1.24.4-control-04": [
+        "core/_add_newdocs.py",
+        "ma/core.py",
+        "core/einsumfunc.py",
+        "lib/histograms.py"
+      ],
+      "numpy-1.24.4-control-05": [
+        "distutils/system_info.py",
+        "f2py/tests/test_callback.py",
+        "linalg/linalg.py",
+        "lib/function_base.py",
+        "array_api/linalg.py"
+      ],
+      "numpy-1.24.4-control-06": [
+        "ma/tests/test_core.py",
+        "lib/npyio.py",
+        "ma/core.py",
+        "lib/tests/test_io.py",
+        "lib/recfunctions.py"
+      ],
+      "seaborn-0.12.2-control-01": [],
+      "seaborn-0.12.2-control-02": [],
+      "seaborn-0.12.2-control-03": [],
+      "seaborn-0.12.2-control-04": [],
+      "seaborn-0.12.2-control-05": [
+        "categorical.py"
+      ],
+      "seaborn-0.12.2-control-06": [
+        "_core/scales.py"
+      ]
+    },
+    "negatives": {
+      "numpy-1.24.4-control-01": false,
+      "numpy-1.24.4-control-02": false,
+      "numpy-1.24.4-control-03": false,
+      "numpy-1.24.4-control-04": true,
+      "numpy-1.24.4-control-05": true,
+      "numpy-1.24.4-control-06": true,
+      "seaborn-0.12.2-control-01": false,
+      "seaborn-0.12.2-control-02": false,
+      "seaborn-0.12.2-control-03": false,
+      "seaborn-0.12.2-control-04": false,
+      "seaborn-0.12.2-control-05": true,
+      "seaborn-0.12.2-control-06": true
+    },
+    "positives": [
+      {
+        "id": "matplotlib__matplotlib-22711",
+        "retrieved_paths": [
+          "widgets.py",
+          "tests/test_widgets.py",
+          "_animation_data.py",
+          "axes/_axes.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "matplotlib__matplotlib-22835",
+        "retrieved_paths": [
+          "cm.py",
+          "colors.py",
+          "tests/test_image.py",
+          "tests/test_colorbar.py",
+          "image.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "matplotlib__matplotlib-23299",
+        "retrieved_paths": [
+          "pyplot.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "matplotlib__matplotlib-23964",
+        "retrieved_paths": [
+          "tests/test_ticker.py",
+          "backends/backend_pgf.py",
+          "dviread.py",
+          "backend_bases.py",
+          "collections.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "matplotlib__matplotlib-23987",
+        "retrieved_paths": [
+          "figure.py",
+          "pyplot.py",
+          "layout_engine.py",
+          "_constrained_layout.py",
+          "tests/test_colorbar.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "matplotlib__matplotlib-24149",
+        "retrieved_paths": [
+          "axes/_axes.py",
+          "tests/test_axes.py",
+          "tests/test_artist.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "matplotlib__matplotlib-25079",
+        "retrieved_paths": [
+          "tests/test_patches.py",
+          "tests/test_colors.py",
+          "streamplot.py",
+          "tests/test_dates.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "matplotlib__matplotlib-25433",
+        "retrieved_paths": [
+          "widgets.py",
+          "tests/test_widgets.py",
+          "pyplot.py",
+          "backend_bases.py",
+          "_animation_data.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "matplotlib__matplotlib-25442",
+        "retrieved_paths": [],
+        "review": false,
+        "top5": false
+      },
+      {
+        "id": "matplotlib__matplotlib-26011",
+        "retrieved_paths": [
+          "axes/_base.py",
+          "axis.py",
+          "projections/polar.py",
+          "widgets.py",
+          "tests/test_polar.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "pydata__xarray-4094",
+        "retrieved_paths": [
+          "tests/test_dataarray.py",
+          "tests/test_combine.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "pydata__xarray-4493",
+        "retrieved_paths": [
+          "core/dataset.py",
+          "tests/test_variable.py",
+          "tests/test_dask.py",
+          "core/dataarray.py",
+          "core/variable.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "pydata__xarray-5131",
+        "retrieved_paths": [
+          "core/formatting.py",
+          "core/dataset.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "scikit-learn__scikit-learn-10297",
+        "retrieved_paths": [
+          "linear_model/ridge.py",
+          "linear_model/tests/test_ridge.py",
+          "externals/joblib/hashing.py",
+          "linear_model/logistic.py",
+          "utils/estimator_checks.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "scikit-learn__scikit-learn-10508",
+        "retrieved_paths": [
+          "metrics/tests/test_classification.py",
+          "preprocessing/data.py",
+          "preprocessing/label.py",
+          "preprocessing/tests/test_label.py",
+          "linear_model/logistic.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "scikit-learn__scikit-learn-11040",
+        "retrieved_paths": [
+          "impute.py",
+          "neighbors/base.py",
+          "manifold/t_sne.py",
+          "linear_model/stochastic_gradient.py",
+          "neural_network/multilayer_perceptron.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "scikit-learn__scikit-learn-12471",
+        "retrieved_paths": [
+          "preprocessing/tests/test_encoders.py",
+          "preprocessing/_encoders.py",
+          "datasets/tests/test_base.py",
+          "preprocessing/label.py",
+          "preprocessing/_discretization.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "scikit-learn__scikit-learn-13142",
+        "retrieved_paths": [
+          "mixture/bayesian_mixture.py",
+          "mixture/gaussian_mixture.py",
+          "mixture/tests/test_gaussian_mixture.py",
+          "mixture/tests/test_mixture.py",
+          "mixture/tests/test_bayesian_mixture.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "scikit-learn__scikit-learn-13584",
+        "retrieved_paths": [
+          "_config.py",
+          "utils/_pprint.py",
+          "externals/_pilutil.py",
+          "model_selection/tests/test_search.py",
+          "utils/tests/test_estimator_checks.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "scikit-learn__scikit-learn-13779",
+        "retrieved_paths": [
+          "ensemble/voting.py",
+          "ensemble/tests/test_voting.py",
+          "utils/tests/test_estimator_checks.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "scikit-learn__scikit-learn-14087",
+        "retrieved_paths": [
+          "linear_model/tests/test_logistic.py",
+          "model_selection/tests/test_search.py",
+          "tests/test_kernel_ridge.py",
+          "model_selection/_validation.py",
+          "model_selection/_search.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "scikit-learn__scikit-learn-14092",
+        "retrieved_paths": [
+          "neighbors/nca.py",
+          "neighbors/tests/test_nca.py",
+          "neighbors/lof.py",
+          "cluster/dbscan_.py",
+          "neighbors/__init__.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "scikit-learn__scikit-learn-14983",
+        "retrieved_paths": [
+          "model_selection/_split.py"
+        ],
+        "review": true,
+        "top5": true
+      },
+      {
+        "id": "scikit-learn__scikit-learn-15535",
+        "retrieved_paths": [
+          "cluster/_spectral.py",
+          "cluster/_birch.py",
+          "cluster/_hierarchical.py",
+          "metrics/cluster/tests/test_common.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "scikit-learn__scikit-learn-25570",
+        "retrieved_paths": [
+          "utils/validation.py",
+          "feature_selection/tests/test_rfe.py",
+          "cluster/_bisect_k_means.py",
+          "preprocessing/_encoders.py",
+          "metrics/tests/test_classification.py"
+        ],
+        "review": true,
+        "top5": false
+      },
+      {
+        "id": "scikit-learn__scikit-learn-25747",
+        "retrieved_paths": [
+          "model_selection/_validation.py",
+          "pipeline.py",
+          "tests/test_pipeline.py",
+          "utils/tests/test_estimator_html_repr.py",
+          "feature_selection/_base.py"
+        ],
+        "review": true,
+        "top5": false
+      }
+    ]
+  }
+}
