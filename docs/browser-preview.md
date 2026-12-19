@@ -24,3 +24,10 @@ To run the browser view locally, serve the repo root with
 `python -m unittest discover -s tests`. For a browser smoke test, load the built-in
 example and verify `shipping.py:1–3`, then choose a different folder and check
 that results change. An unrelated issue should return insufficient evidence.
+
+## Cross-file exercise
+
+Select [`examples/orders-lab`](../examples/orders-lab) and use the issue text in
+its [README](../examples/orders-lab/README.txt). The dashboard and the daily
+report are relevant leads; the third Hybrid result, `core/clock.py:5–7`,
+contains the faulty timezone conversion.
