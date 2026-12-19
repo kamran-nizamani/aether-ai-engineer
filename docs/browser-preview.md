@@ -27,7 +27,7 @@ that results change. An unrelated issue should return insufficient evidence.
 
 ## Cross-file exercise
 
-Select [`examples/orders-lab`](../examples/orders-lab) and use the issue text in
+Use **Load Orders Lab** in the browser, or select [`examples/orders-lab`](../examples/orders-lab) and use the issue text in
 its [README](../examples/orders-lab/README.txt). The dashboard and the daily
 report are relevant leads; the third Hybrid result, `core/clock.py:5–7`,
 contains the faulty timezone conversion.

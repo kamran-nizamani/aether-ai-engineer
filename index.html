@@ -19,11 +19,11 @@
 <textarea id="issue" rows="5" maxlength="16000" required placeholder="Example: shipping total rounds the weight-based price"></textarea>
 <label for="mode">Analysis mode</label>
 <select id="mode"><option value="hybrid">Hybrid (matches words and Python symbols)</option><option value="lexical">Lexical (matches words)</option></select>
-<div class="actions"><button type="submit" id="run">Analyze source</button><button type="button" class="secondary" id="sample">Load example</button></div>
+<div class="actions"><button type="submit" id="run">Analyze source</button><button type="button" class="secondary" id="sample">Load shipping example</button><button type="button" class="secondary" id="orders-lab">Load Orders Lab</button></div>
 <p class="hint">Your files and issue stay in this browser. The Python runtime downloads on first use. Hidden directories and common build folders are skipped.</p>
 </form>
 <section class="panel results" aria-labelledby="results-title" id="results"><h2 id="results-title">Review results</h2>
-<p id="status" role="status">Choose your files or load the example, then analyze.</p>
+<p id="status" role="status">Choose your files or load an example, then analyze.</p>
 <ol id="evidence"></ol><div id="steps"></div>
 <p id="snapshot" class="hint"></p><button type="button" class="secondary" id="save" hidden>Download JSON</button>
 </section></div>

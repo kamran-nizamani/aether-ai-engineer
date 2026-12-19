@@ -2,7 +2,22 @@
 const el = id => document.getElementById(id);
 const skip = new Set(['__pycache__', 'node_modules', 'build', 'dist']);
 const preferredMessage = 'Choose up to 200 Python files, 128 KB per file and 4 MB total.';
-let files = [], result, activeWorker, sampleMode = false;
+const examples = {
+  sample: {
+    root: 'sample', label: 'Shipping',
+    issue: 'shipping total rounds weight price', paths: ['shipping.py']
+  },
+  'orders-lab': {
+    root: 'orders-lab', label: 'Orders Lab',
+    issue: 'Daily sales dashboard misses a Karachi order just after midnight. Check the business day timezone conversion.',
+    paths: [
+      'api/__init__.py', 'api/dashboard.py', 'core/__init__.py', 'core/clock.py',
+      'orders/__init__.py', 'orders/repository.py', 'reports/__init__.py',
+      'reports/daily_sales.py', 'reports/monthly_sales.py'
+    ]
+  }
+};
+let files = [], result, activeWorker, example;
 function reset(message) {
   result = undefined;
   el('status').textContent = message;
@@ -12,7 +27,7 @@ function reset(message) {
   el('save').hidden = true;
 }
 function pick(event, folder) {
-  sampleMode = false;
+  example = undefined;
   files = [];
   el(folder ? 'files' : 'folder').value = '';
   const seen = new Set();
@@ -40,14 +55,23 @@ function pick(event, folder) {
 }
 el('folder').addEventListener('change',e => pick(e,true));
 el('files').addEventListener('change',e => pick(e,false));
-el('sample').addEventListener('click',() => {
-  sampleMode = true;
-  files = [];
-  el('folder').value = el('files').value = '';
-  el('issue').value = 'shipping total rounds weight price';
-  el('selected').textContent = 'Built-in example: shipping.py';
-  reset('Example ready. Select Analyze source to run it.');
-});
+for (const [id, preset] of Object.entries(examples)) {
+  el(id).addEventListener('click', () => {
+    example = preset;
+    files = [];
+    el('folder').value = el('files').value = '';
+    el('issue').value = preset.issue;
+    el('selected').textContent = `Built-in example: ${preset.label}`;
+    reset('Example ready. Select Analyze source to run it.');
+  });
+}
+async function readExample({root, paths}) {
+  return Promise.all(paths.map(async path => {
+    const response = await fetch(`./examples/${root}/${path}`);
+    if (!response.ok) throw Error('The example is unavailable.');
+    return {path, bytes: await response.arrayBuffer()};
+  }));
+}
 function render(data) {
   reset(data.status === 'review' ? 'Evidence found. These are places to review, not a confirmed diagnosis.' : 'Insufficient evidence. Try a more specific issue or include related source files.');
   result = data;
@@ -80,13 +104,13 @@ el('triage').addEventListener('submit',async event => {
   if (el('run').disabled) return;
   const issue = el('issue').value.trim(), mode = el('mode').value;
   if (!issue) { reset('Enter an issue description.'); return; }
-  if (!files.length && !sampleMode) { reset('Pick a folder or Python files first.'); return; }
+  if (!files.length && !example) { reset('Pick a folder or Python files first.'); return; }
   const inputs = Array.from(el('triage').elements);
   inputs.forEach(input=>input.disabled=true);
   reset('Starting Python and analyzing source. First run may take a moment…');
   try {
-    const snapshot = sampleMode
-      ? [{path:'shipping.py',bytes:await (async()=>{const response = await fetch('./examples/sample/shipping.py'); if (!response.ok) throw Error('The example is unavailable.'); return response.arrayBuffer();})()}]
+    const snapshot = example
+      ? await readExample(example)
       : await Promise.all(files.map(async ({path,file})=>({path,bytes:await file.arrayBuffer()})));
     const data = await new Promise((resolve,reject)=>{
       const worker=activeWorker ??= new Worker('./aether-worker.js');
