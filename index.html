@@ -1,48 +1,31 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Aether is an offline, read-only Python issue triage tool. Inspect the evidence it returns before changing code.">
-<meta name="color-scheme" content="dark">
-<title>Aether AI Engineer | Offline Python issue triage</title>
-<style>
-:root{font-family:system-ui,sans-serif;color:#e9f2f3;background:#091317;line-height:1.6;--muted:#a8bec2;--line:#284148;--accent:#8cf2c0;--panel:#101f24}*{box-sizing:border-box}body{margin:0}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px}header,main,footer{width:min(66rem,calc(100% - 2rem));margin:auto}header,footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1.25rem 0}header{border-bottom:1px solid var(--line)}footer{margin-top:2rem;border-top:1px solid var(--line);color:var(--muted)}.wordmark{text-decoration:none;color:#fff;font-weight:750}.eyebrow{color:var(--accent);font-weight:680;font-size:.84rem;letter-spacing:.13em;text-transform:uppercase}h1,h2,p{margin-top:0}h1{font-size:clamp(2.5rem,7vw,4.75rem);line-height:1.03;letter-spacing:-.06em;margin-bottom:1rem;max-width:12ch}h2{margin-bottom:.5rem;line-height:1.25}p{color:var(--muted)}.hero{padding:clamp(3rem,8vw,6rem) 0 2rem}.hero p{max-width:58ch;font-size:1.1rem}.cta{display:inline-grid;place-items:center;min-height:44px;padding:.5rem 1rem;background:var(--accent);color:#09221a;font-weight:750;border-radius:.5rem;text-decoration:none}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:1rem}.panel{min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:.8rem;padding:clamp(1rem,3vw,1.5rem)}pre{max-height:27rem;overflow:auto;background:#081317;border:1px solid var(--line);border-radius:.45rem;padding:.85rem;color:#d0eee4;font:clamp(.75rem,2vw,.9rem)/1.6 ui-monospace,monospace}summary{cursor:pointer;color:var(--accent);min-height:44px;display:list-item;padding:.55rem 0}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}.steps{padding-left:1.2rem;color:var(--muted)}.steps li{padding:.25rem}.small{font-size:.9rem}@media(max-width:730px){.grid{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<header><a class="wordmark" href="/">Aether AI Engineer</a><a href="https://github.com/kamran-nizamani/aether-ai-engineer">Source on GitHub ↗</a></header>
-<main>
-<section class="hero" aria-labelledby="title"><div class="eyebrow">Offline developer tool</div><h1 id="title">Find the code worth reviewing.</h1><p>Aether scans a local Python repository and suggests files and source lines that may explain an issue. It can say when it doesn’t have enough evidence. It doesn’t edit files or run the target project.</p><a class="cta" href="#quickstart">Run Aether locally</a></section>
-<div class="grid">
-<section class="panel" id="quickstart" aria-labelledby="quicktitle"><h2 id="quicktitle">Quick start</h2><p>Requires Python 3.11 or newer. No API key or third-party packages needed.</p><pre><code>git clone https://github.com/kamran-nizamani/aether-ai-engineer.git
-cd aether-ai-engineer
-python -m aether examples/sample --issue "shipping total rounds weight price"</code></pre><p class="small">This page does not accept uploads or run the analyzer. Use the CLI on your own machine.</p><a href="https://github.com/kamran-nizamani/aether-ai-engineer/blob/main/docs/architecture.md">Read the architecture ↗</a></section>
-<section class="panel" aria-labelledby="sampletitle"><h2 id="sampletitle">What the CLI returns</h2><p>One real run on the bundled sample. This is recorded output, not a live job.</p><ol class="steps"><li>Result: <strong>review</strong></li><li>Evidence: <code>shipping.py:1–3</code>, <code>shipping_total</code></li><li>Next step: confirm the issue against the cited code.</li></ol><details><summary>View the actual JSON result</summary><pre tabindex="0"><code>{
-  "snapshot_sha256": "4fd7d258f2cab3b64c7c3b411e4c6f6b4b995325bbf16d6462deabd8d47181b9",
-  "mode": "hybrid",
-  "status": "review",
-  "evidence": [
-    {
-      "path": "shipping.py",
-      "start_line": 1,
-      "end_line": 3,
-      "symbol": "shipping_total",
-      "matched_terms": [
-        "price",
-        "shipping",
-        "total",
-        "weight"
-      ]
-    }
-  ],
-  "review_steps": [
-    "Confirm the issue against the cited code.",
-    "Add a focused regression test before changing behavior.",
-    "Run neighboring behavior tests after the fix."
-  ],
-  "tests_executed": false
-}</code></pre></details></section>
-</div>
-</main>
-<footer><span>Built by Kamran Khan · Aether AI Engineer</span><a href="https://github.com/kamran-nizamani/aether-ai-engineer/blob/main/SECURITY.md">Security notes ↗</a></footer>
-</body></html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aether | Python Issue Triage</title>
+<meta name="description" content="Trace a Python issue to the source files and lines worth reviewing.">
+<link rel="stylesheet" href="aether.css">
+<script defer src="aether-browser.js"></script></head>
+<body><main>
+<header><div class="brand"><span class="mark" aria-hidden="true">A</span><span>Aether <small> / ISSUE TRIAGE</small></span></div><span class="pill">Browser preview</span></header>
+<section class="intro"><p class="eyebrow">PYTHON REPOSITORY ANALYZER</p><h1>Find where to start.</h1><p>Describe a bug. Aether points you to the files and lines worth reviewing, without running your project's code.</p></section>
+<div class="layout"><form id="triage" class="panel">
+<h2>Analyze a snapshot</h2>
+<label for="folder">1. Pick a Python project folder</label>
+<input type="file" id="folder" webkitdirectory multiple>
+<label for="files">Or select individual Python files</label>
+<input type="file" id="files" accept=".py" multiple>
+<p id="selected" class="hint">No source selected.</p>
+<label for="issue">2. Describe the issue</label>
+<textarea id="issue" rows="5" maxlength="16000" required placeholder="Example: shipping total rounds the weight-based price"></textarea>
+<label for="mode">Analysis mode</label>
+<select id="mode"><option value="hybrid">Hybrid (matches words and Python symbols)</option><option value="lexical">Lexical (matches words)</option></select>
+<div class="actions"><button type="submit" id="run">Analyze source</button><button type="button" class="secondary" id="sample">Load example</button></div>
+<p class="hint">Your files and issue stay in this browser. The Python runtime downloads on first use. Hidden directories and common build folders are skipped.</p>
+</form>
+<section class="panel results" aria-labelledby="results-title" id="results"><h2 id="results-title">Review results</h2>
+<p id="status" role="status">Choose your files or load the example, then analyze.</p>
+<ol id="evidence"></ol><div id="steps"></div>
+<p id="snapshot" class="hint"></p><button type="button" class="secondary" id="save" hidden>Download JSON</button>
+</section></div>
+<footer><a href="https://github.com/kamran-nizamani/aether-ai-engineer">GitHub repository</a><span>Read-only analysis. Aether does not edit files, run tests, or push changes.</span></footer>
+</main></body></html>
