@@ -48,6 +48,25 @@ class ProvenanceTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'snapshot digest mismatch'):
             self.verify(self.result)
 
+    def test_forged_or_incomplete_whole_file_matches_rejected(self):
+        for matches in (['fabricated'], ['shipping'], ['shipping', 'shipping', 'weight'],
+                        ['weight', 'shipping']):
+            with self.subTest(matches=matches):
+                changed = copy.deepcopy(self.result)
+                changed['evidence'][0]['matched_terms'] = matches
+                with self.assertRaisesRegex(ValueError, 'matched_terms mismatch'):
+                    self.verify(changed)
+
+    def test_path_only_match_is_valid_in_whole_file_metadata(self):
+        issue = 'orders shipping'
+        for mode in ('lexical', 'hybrid'):
+            with self.subTest(mode=mode):
+                result = plan(self.root, issue, mode)
+                row = result['evidence'][0]
+                self.assertEqual(row['matched_terms'], ['orders', 'shipping'])
+                self.assertEqual(row['citation_terms'], ['shipping'])
+                self.assertEqual(verify(snapshot(self.root), issue, result, terms)['citations'], 1)
+
     def test_end_to_end_via_both_cli_entrypoints(self):
         issued = subprocess.run([sys.executable, '-m', 'aether', str(self.root), '--issue', self.issue],
                                 check=True, capture_output=True, text=True)
@@ -61,6 +80,12 @@ class ProvenanceTest(unittest.TestCase):
         proc = subprocess.run(command, capture_output=True, text=True)
         self.assertEqual(proc.returncode, 2)
         self.assertIn('citation_terms mismatch', proc.stderr)
+        altered = json.loads(issued.stdout)
+        altered['evidence'][0]['matched_terms'] = ['fabricated']
+        result_file.write_text(json.dumps(altered))
+        proc = subprocess.run(command, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn('matched_terms mismatch', proc.stderr)
 
     def test_form_feed_is_not_a_python_line_break(self):
         self.source.write_text('# harmless\fcomment\ndef shipping(): return 1\n')

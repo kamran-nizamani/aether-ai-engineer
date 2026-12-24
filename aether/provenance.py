@@ -57,6 +57,11 @@ def verify(files, issue, result, tokenize_terms):
             for field, value in expected.items():
                 if row[field] != value:
                     raise ValueError(f'{field} mismatch')
+            # Ranking matches include path terms as well as the entire file;
+            # the citation span alone is not enough to check this claim.
+            whole_file_matches = sorted(query & (tokenize_terms(source) | tokenize_terms(path)))
+            if row['matched_terms'] != whole_file_matches:
+                raise ValueError('matched_terms mismatch')
         except (KeyError, ValueError) as exc:
             raise ValueError(f'{path}: {exc}') from exc
     return {'status': 'verified', 'citations': len(seen)}

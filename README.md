@@ -36,8 +36,9 @@ python -m aether.provenance examples/sample aether-result.json --issue "shipping
 records only terms found on the cited lines. Each citation includes the
 SHA-256 of the original file bytes and the SHA-256 of its decoded line span
 re-encoded as UTF-8, preserving line endings. The verifier checks the local
-snapshot, exact bounds, hashes and terms without reranking or running source.
-It does not validate that the citation explains a bug or that a fix works.
+snapshot, exact bounds, hashes, whole-file/path matching terms and citation-span
+terms without reranking or running source. It does not verify ranking order,
+symbol identity, whether the citation explains a bug, or whether a fix works.
 A legitimate abstention can verify with zero citations.
 
 ### JSON result contract
