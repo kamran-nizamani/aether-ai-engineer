@@ -29,7 +29,13 @@ def snapshot(root):
     """Read regular Python files only. Never import repository modules."""
     files = []
     total_bytes = 0
-    for base, dirs, names in os.walk(root, followlinks=False):
+
+    def fail_on_walk_error(error):
+        # os.walk otherwise silently skips directories it cannot enumerate.
+        # A partial tree must not acquire a successful snapshot digest.
+        raise error
+
+    for base, dirs, names in os.walk(root, followlinks=False, onerror=fail_on_walk_error):
         dirs[:] = sorted(d for d in dirs if not d.startswith('.') and d not in SKIP
                          and not (Path(base) / d).is_symlink())
         for name in sorted(names):
