@@ -118,6 +118,30 @@ class ProvenanceTest(unittest.TestCase):
         self.assertEqual(proc.returncode, 2)
         self.assertIn('matched_terms mismatch', proc.stderr)
 
+    def test_cli_rejects_nonfinite_numbers_and_excessive_nesting(self):
+        result_file = self.root / 'result.json'
+        command = [sys.executable, '-m', 'aether.provenance', str(self.root),
+                   str(result_file), '--issue', self.issue]
+        base = json.dumps(self.result)[:-1]
+        for extension, diagnostic in (
+            ('NaN', 'non-finite'),
+            ('Infinity', 'non-finite'),
+            ('-Infinity', 'non-finite'),
+            ('1e999', 'non-finite'),
+            ('[' * 2000 + '0' + ']' * 2000, 'nesting'),
+        ):
+            with self.subTest(extension=extension[:20]):
+                result_file.write_text(base + ', "extension": ' + extension + '}')
+                proc = subprocess.run(command, capture_output=True, text=True)
+                self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
+                self.assertEqual(proc.stdout, '')
+                self.assertIn(diagnostic, proc.stderr)
+                self.assertNotIn('Traceback', proc.stderr)
+        # Valid forward-compatible extension fields still verify.
+        result_file.write_text(base + ', "extension": {"score": 0.125, "items": [1, null]}}')
+        proc = subprocess.run(command, check=True, capture_output=True, text=True)
+        self.assertEqual(json.loads(proc.stdout), {'status': 'verified', 'citations': 1})
+
     def test_form_feed_is_not_a_python_line_break(self):
         self.source.write_text('# harmless\fcomment\ndef shipping(): return 1\n')
         result = plan(self.root, 'shipping')
