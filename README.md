@@ -10,6 +10,11 @@ python -m unittest discover -s tests -v
 python tests/evaluate.py
 ```
 
+GitHub Actions runs the offline regression suite, the plan/verify CLI
+round trip, and the small synthetic smoke evaluation on Python 3.11 and 3.12.
+These checks use repository fixtures only; they do not access user projects,
+models, hosted services, or publish deployments.
+
 Each result contains a snapshot hash, source-line evidence, and a review
 checklist or an explicit abstention. Switch to `--mode lexical` to compare
 against lexical search alone. See [architecture](docs/architecture.md),
