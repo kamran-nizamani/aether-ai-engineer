@@ -1,5 +1,6 @@
 """Check citation provenance offline without rerunning ranking or importing sources."""
 import argparse
+import ast
 import hashlib
 import io
 import json
@@ -36,6 +37,26 @@ def cite(lines, start, end, file_digest, query, tokenize_terms):
     }
 
 
+def verify_symbol(source, mode, row):
+    symbol = row['symbol']
+    if symbol is None:
+        # Line-only citations make no AST symbol claim.
+        return
+    if mode == 'hybrid':
+        try:
+            tree = ast.parse(source)
+        except (SyntaxError, ValueError, RecursionError):
+            tree = None
+        if tree is not None and any(
+            isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+            and (node.name, node.lineno, node.end_lineno)
+            == (symbol, row['start_line'], row['end_line'])
+            for node in ast.walk(tree)
+        ):
+            return
+    raise ValueError('symbol identity mismatch')
+
+
 def verify(files, issue, result, tokenize_terms):
     """Validate source identifiers, line bounds and citation terms, not diagnosis."""
     validate_result(result)
@@ -57,6 +78,7 @@ def verify(files, issue, result, tokenize_terms):
             for field, value in expected.items():
                 if row[field] != value:
                     raise ValueError(f'{field} mismatch')
+            verify_symbol(source, result['mode'], row)
             # Ranking matches include path terms as well as the entire file;
             # the citation span alone is not enough to check this claim.
             whole_file_matches = sorted(query & (tokenize_terms(source) | tokenize_terms(path)))
