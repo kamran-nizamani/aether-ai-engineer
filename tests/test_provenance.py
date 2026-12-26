@@ -57,6 +57,30 @@ class ProvenanceTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'matched_terms mismatch'):
                     self.verify(changed)
 
+    def test_nonnull_symbol_must_match_the_cited_ast_node(self):
+        row = self.result['evidence'][0]
+        self.assertEqual(row['symbol'], 'shipping_rate')
+        for name in ('fabricated', 'parcel_mass', ''):
+            changed = copy.deepcopy(self.result)
+            changed['evidence'][0]['symbol'] = name
+            with self.subTest(name=name):
+                with self.assertRaisesRegex(ValueError, 'symbol identity mismatch'):
+                    self.verify(changed)
+
+        lexical = plan(self.root, self.issue, 'lexical')
+        self.assertEqual(self.verify(lexical)['citations'], 1)
+        lexical['evidence'][0]['symbol'] = 'shipping_rate'
+        with self.assertRaisesRegex(ValueError, 'symbol identity mismatch'):
+            self.verify(lexical)
+
+        # A valid symbol and matching exact node span verify.
+        for source, name in (('async def shipping():\n    return 1\n', 'shipping'),
+                             ('class ShippingRate:\n    pass\n', 'ShippingRate')):
+            self.source.write_text(source)
+            result = plan(self.root, 'shipping')
+            self.assertEqual(result['evidence'][0]['symbol'], name)
+            self.assertEqual(verify(snapshot(self.root), 'shipping', result, terms)['citations'], 1)
+
     def test_path_only_match_is_valid_in_whole_file_metadata(self):
         issue = 'orders shipping'
         for mode in ('lexical', 'hybrid'):
@@ -80,6 +104,13 @@ class ProvenanceTest(unittest.TestCase):
         proc = subprocess.run(command, capture_output=True, text=True)
         self.assertEqual(proc.returncode, 2)
         self.assertIn('citation_terms mismatch', proc.stderr)
+        forged_symbol = json.loads(issued.stdout)
+        forged_symbol['evidence'][0]['symbol'] = 'parcel_mass'
+        result_file.write_text(json.dumps(forged_symbol))
+        proc = subprocess.run(command, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn('symbol identity mismatch', proc.stderr)
+
         altered = json.loads(issued.stdout)
         altered['evidence'][0]['matched_terms'] = ['fabricated']
         result_file.write_text(json.dumps(altered))
