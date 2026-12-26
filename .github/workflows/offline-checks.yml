@@ -1,0 +1,33 @@
+name: Offline checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run offline regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Plan and verify citations
+        run: |
+          python -m aether examples/sample --issue "shipping total" > "$RUNNER_TEMP/aether-result.json"
+          python -m aether.provenance examples/sample "$RUNNER_TEMP/aether-result.json" --issue "shipping total"
+      - name: Run synthetic retrieval smoke evaluation
+        run: python tests/evaluate.py
