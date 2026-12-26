@@ -4,11 +4,13 @@ import ast
 import hashlib
 import io
 import json
+import math
 from pathlib import Path
 
 from aether.contract import validate_result
 
 MAX_RESULT_BYTES = 1024 * 1024
+MAX_RESULT_DEPTH = 64
 
 
 def digest_text(text):
@@ -98,6 +100,37 @@ def unique_object(items):
     return result
 
 
+def reject_nonfinite(value):
+    raise ValueError(f'non-finite JSON number: {value}')
+
+
+def finite_float(value):
+    number = float(value)
+    if not math.isfinite(number):
+        raise ValueError('non-finite JSON number')
+    return number
+
+
+def load_result(data):
+    # Python's decoder accepts non-standard NaN/Infinity by default.
+    # Validate even optional extension fields before trusting the document.
+    try:
+        result = json.loads(data, object_pairs_hook=unique_object,
+                            parse_constant=reject_nonfinite, parse_float=finite_float)
+    except RecursionError as exc:
+        raise ValueError('result JSON exceeds nesting limit') from exc
+    stack = [(result, 0)]
+    while stack:
+        value, depth = stack.pop()
+        if depth > MAX_RESULT_DEPTH:
+            raise ValueError('result JSON exceeds nesting limit')
+        if isinstance(value, dict):
+            stack.extend((child, depth + 1) for child in value.values())
+        elif isinstance(value, list):
+            stack.extend((child, depth + 1) for child in value)
+    return result
+
+
 def main(argv=None):
     from aether.__main__ import snapshot, terms
 
@@ -115,7 +148,7 @@ def main(argv=None):
             data = handle.read(MAX_RESULT_BYTES + 1)
         if len(data) > MAX_RESULT_BYTES:
             raise ValueError('result exceeds 1 MiB')
-        result = json.loads(data, object_pairs_hook=unique_object)
+        result = load_result(data)
         validate_result(result)
         print(json.dumps(verify(snapshot(args.source), args.issue, result, terms)))
     except (OSError, KeyError, TypeError, ValueError) as exc:

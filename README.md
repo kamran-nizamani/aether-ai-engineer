@@ -59,7 +59,10 @@ JSON result. Required fields are `snapshot_sha256`, `mode`, `status`,
 `matched_terms`, `citation_terms`, `file_sha256` and `span_sha256`.
 `selection` is present when using the experimental filter. Additional fields
 are allowed; version 1 will keep its required fields and types. The verifier
-rejects unversioned/malformed or unsupported results with CLI exit code 2;
+rejects unversioned/malformed or unsupported results with CLI exit code 2.
+Result JSON must be at most 1 MiB and 64 levels deep (root at level 0),
+with unique object keys and finite floating-point numbers, including optional
+fields. Non-finite values and excessive nesting are rejected;
 rerun older plans to regenerate versioned JSON. A valid abstention remains a
 successful plan (exit code 0), not missing data.
 
