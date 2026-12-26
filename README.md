@@ -39,7 +39,9 @@ re-encoded as UTF-8, preserving line endings. The verifier checks the local
 snapshot, exact bounds, hashes, whole-file/path matching terms and citation-span
 terms without reranking or running source. It does not verify ranking order,
 symbol identity, whether the citation explains a bug, or whether a fix works.
-A legitimate abstention can verify with zero citations.
+A legitimate abstention can verify with zero citations. If a non-excluded
+source directory cannot be enumerated, both commands fail with exit code 2
+instead of reporting a partial snapshot as successful.
 
 ### JSON result contract
 
