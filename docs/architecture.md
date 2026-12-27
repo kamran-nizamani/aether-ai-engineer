@@ -4,8 +4,12 @@ AST symbol ranking → source-line evidence and JSON review checklist.
 
 The snapshot digest covers sorted relative paths and each eligible Python file's
 raw-byte hash. Hidden and explicitly excluded directories and symbolic links
-remain outside the snapshot. A directory enumeration error aborts both planning
-and verification instead of silently hashing a partial tree. It is not a Git revision or a hash of non-Python files. Retrieval
+remain outside the snapshot. Directory enumeration errors and metadata errors
+for listed Python files abort planning and verification instead of silently
+hashing a partial tree. Python path classification uses non-following metadata;
+nonregular entries are excluded. This does not make a live filesystem scan an
+atomic snapshot or protect against all concurrent changes. The digest is not a
+Git revision or a hash of non-Python files. Retrieval
 cannot prove a bug exists. Missing evidence produces an explicit abstention.
 
 Future gates: evaluate on independent labeled cases, add a reviewed model adapter,
