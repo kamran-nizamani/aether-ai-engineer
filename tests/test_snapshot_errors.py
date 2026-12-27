@@ -35,6 +35,36 @@ class SnapshotErrorsTest(unittest.TestCase):
                 failing.rmdir()
                 self.assertEqual([path for path, _, _ in snapshot(root)], ['visible.py'])
 
+    def test_disappearing_python_file_cannot_produce_a_partial_snapshot(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'visible.py').write_text('def shipping_total(): return 1\n')
+            disappearing = root / 'disappearing.py'
+            disappearing.write_text('def shipping_weight(): return 2\n')
+            walk = os.walk
+
+            def remove_after_listing(*args, **kwargs):
+                for base, dirs, names in walk(*args, **kwargs):
+                    if disappearing.name in names:
+                        disappearing.unlink()
+                    yield base, dirs, names
+
+            with patch('os.walk', side_effect=remove_after_listing):
+                with self.assertRaises(FileNotFoundError) as error:
+                    snapshot(root)
+                self.assertEqual(error.exception.filename, str(disappearing))
+
+    @unittest.skipUnless(os.name == 'posix', 'requires POSIX special files')
+    def test_nonregular_python_entries_still_excluded(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            file = root / 'visible.py'
+            file.write_text('def shipping_total(): return 1\n')
+            (root / 'alias.py').symlink_to(file)
+            (root / 'broken.py').symlink_to(root / 'missing.py')
+            os.mkfifo(root / 'pipe.py')
+            self.assertEqual([path for path, _, _ in snapshot(root)], ['visible.py'])
+
     @unittest.skipUnless(os.name == 'posix', 'requires POSIX directory permissions')
     def test_both_cli_entrypoints_reject_partial_snapshot(self):
         with TemporaryDirectory() as directory:
