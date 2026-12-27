@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 import tokenize
 from collections import Counter
 
@@ -40,11 +41,17 @@ def snapshot(root):
                          and not (Path(base) / d).is_symlink())
         for name in sorted(names):
             path = Path(base) / name
-            if not name.endswith('.py') or path.is_symlink() or not path.is_file():
+            if not name.endswith('.py'):
+                continue
+            # An enumerated Python path that disappears or cannot be stat'ed
+            # is a snapshot failure, not a non-file to silently skip. lstat
+            # excludes symlinks and other nonregular files without following them.
+            metadata = path.lstat()
+            if not stat.S_ISREG(metadata.st_mode):
                 continue
             if len(files) >= MAX_FILES:
                 raise ValueError('Source snapshot exceeds 1,000 Python files')
-            if path.stat().st_size > MAX_BYTES:
+            if metadata.st_size > MAX_BYTES:
                 raise ValueError(f'Python file exceeds size limit: {path.relative_to(root)}')
             with path.open('rb') as handle:
                 raw = handle.read(MAX_BYTES + 1)
