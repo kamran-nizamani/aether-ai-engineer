@@ -4,6 +4,7 @@ import ast
 import hashlib
 import io
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -98,7 +99,9 @@ def plan(root, issue, mode='hybrid', limit=5, *, selective=False, anchored=False
         if not matches:
             continue
         lines = source_lines(source)
-        anchors = [(sum(1 / frequencies[t] for t in terms(line) & matches), i)
+        # Positive inverse-frequency weights can round differently in ordinary
+        # set-order sum (notably Python 3.11), defeating explicit tie-breaks.
+        anchors = [(math.fsum(1 / frequencies[t] for t in terms(line) & matches), i)
                    for i, line in enumerate(lines, start=1)]
         best_score, line = max(anchors, key=lambda x: (x[0], -x[1]), default=(0, 1))
         if not best_score:
@@ -116,7 +119,7 @@ def plan(root, issue, mode='hybrid', limit=5, *, selective=False, anchored=False
                     exact = option_anchors(tree, flags)
                 for node in ast.walk(tree):
                     if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-                        score = sum(1 / frequencies[t] for t in terms(node.name) & matches)
+                        score = math.fsum(1 / frequencies[t] for t in terms(node.name) & matches)
                         if score and node.end_lineno:
                             candidates.append((score, -node.lineno, node))
             if candidates:
@@ -141,7 +144,7 @@ def plan(root, issue, mode='hybrid', limit=5, *, selective=False, anchored=False
             else:
                 filtered_count += 1
                 continue
-        score = sum(1 / frequencies[t] for t in matches) + 2 * bonus
+        score = math.fsum(1 / frequencies[t] for t in matches) + 2 * bonus
         ranked.append((score, {'path': path, 'start_line': line, 'end_line': end,
                                'symbol': symbol, 'matched_terms': sorted(matches)}))
     evidence = [item for _, item in sorted(ranked, key=lambda row: (-row[0], row[1]['path']))[:limit]]
