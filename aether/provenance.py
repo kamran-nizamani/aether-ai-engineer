@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import math
+import stat
 from pathlib import Path
 
 from aether.contract import validate_result
@@ -144,6 +145,10 @@ def main(argv=None):
     if not args.issue.strip() or len(args.issue) > 16_000:
         parser.error('issue must contain between 1 and 16,000 characters')
     try:
+        # A FIFO can block before the bounded read starts. Only accept a
+        # regular result file (including a symlink to a regular file).
+        if not stat.S_ISREG(args.result.stat().st_mode):
+            raise ValueError('result must be a regular file')
         with args.result.open('rb') as handle:
             data = handle.read(MAX_RESULT_BYTES + 1)
         if len(data) > MAX_RESULT_BYTES:
