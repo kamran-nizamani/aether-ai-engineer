@@ -1,6 +1,7 @@
 import copy
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -140,6 +141,33 @@ class ProvenanceTest(unittest.TestCase):
         # Valid forward-compatible extension fields still verify.
         result_file.write_text(base + ', "extension": {"score": 0.125, "items": [1, null]}}')
         proc = subprocess.run(command, check=True, capture_output=True, text=True)
+        self.assertEqual(json.loads(proc.stdout), {'status': 'verified', 'citations': 1})
+
+    @unittest.skipUnless(hasattr(os, 'mkfifo'), 'requires POSIX named pipes')
+    def test_cli_rejects_named_pipe_results_without_waiting_for_a_writer(self):
+        pipe = self.root / 'result.pipe'
+        os.mkfifo(pipe)
+        alias = self.root / 'alias.json'
+        alias.symlink_to(pipe)
+        for target in (pipe, alias, self.root):
+            with self.subTest(target=target.name):
+                command = [sys.executable, '-m', 'aether.provenance', str(self.root),
+                           str(target), '--issue', self.issue]
+                proc = subprocess.run(command, capture_output=True, text=True, timeout=3)
+                self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
+                self.assertEqual(proc.stdout, '')
+                self.assertIn('regular file', proc.stderr)
+                self.assertNotIn('Traceback', proc.stderr)
+
+    @unittest.skipUnless(os.name == 'posix', 'requires POSIX symbolic links')
+    def test_cli_accepts_symlink_to_regular_result(self):
+        result = self.root / 'result.json'
+        result.write_text(json.dumps(self.result))
+        alias = self.root / 'alias.json'
+        alias.symlink_to(result)
+        proc = subprocess.run([sys.executable, '-m', 'aether.provenance', str(self.root),
+                               str(alias), '--issue', self.issue],
+                              check=True, capture_output=True, text=True, timeout=3)
         self.assertEqual(json.loads(proc.stdout), {'status': 'verified', 'citations': 1})
 
     def test_form_feed_is_not_a_python_line_break(self):
