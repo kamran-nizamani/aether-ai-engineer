@@ -46,6 +46,11 @@ terms without reranking or running source. A non-null symbol must also match
 an actual named function, async function, or class and its exact AST line span
 in hybrid mode. Line-only citations make no symbol claim. It does not verify
 ranking order, whether the citation explains a bug, or whether a fix works.
+
+The ranking uses accurate summation of inverse-frequency weights to avoid
+set-iteration-order rounding differences in weighted ties (including Python
+3.11). Equal scores retain the existing path or earliest-line tie-break. This
+fix does not recompute the archived held-out benchmark or validate ranking quality.
 A legitimate abstention can verify with zero citations. If a non-excluded
 source directory cannot be enumerated or a listed Python path disappears or
 cannot be inspected, both commands fail with exit code 2 instead of reporting
