@@ -61,6 +61,9 @@ JSON result. Required fields are `snapshot_sha256`, `mode`, `status`,
 `selection` is present when using the experimental filter. Additional fields
 are allowed; version 1 will keep its required fields and types. The verifier
 rejects unversioned/malformed or unsupported results with CLI exit code 2.
+Pass a stable local regular result file (a symlink to a regular file is allowed);
+named pipes and other nonregular paths are rejected before reading. This is not
+a race-proof guarantee for paths changed concurrently.
 Result JSON must be at most 1 MiB and 64 levels deep (root at level 0),
 with unique object keys and finite floating-point numbers, including optional
 fields. Non-finite values and excessive nesting are rejected;
