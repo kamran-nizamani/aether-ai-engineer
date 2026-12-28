@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -121,6 +122,42 @@ class TriageTest(unittest.TestCase):
         self.assertFalse(data['tests_executed'])
         result = subprocess.run(command + ['--selective'], capture_output=True, text=True)
         self.assertEqual(result.returncode, 2)
+
+    def test_weighted_ties_are_stable_across_hash_seeds(self):
+        # Equal weight multisets (1/2, 1/3, 1/7) round differently under
+        # unordered float addition on Python 3.11. Exercise real CLI output.
+        for within_file in (False, True):
+            with TemporaryDirectory() as directory:
+                root = Path(directory)
+                first = 'def alpha_beta_gamma(): pass\n'
+                second = 'def delta_epsilon_zeta(): pass\n'
+                if within_file:
+                    (root / 'both.py').write_text(first + second)
+                else:
+                    (root / 'a.py').write_text(first)
+                    (root / 'b.py').write_text(second)
+                words = 'alpha beta gamma delta epsilon zeta'.split()
+                for i, (term, count) in enumerate(zip(words, (2, 3, 7, 2, 3, 7))):
+                    for j in range(count - 1):
+                        (root / f'f{i}_{j}.py').write_text('# ' + term + '\n')
+                for mode in ('lexical', 'hybrid'):
+                    outputs = []
+                    for seed in (0, 11, 12, 16, 17):
+                        with self.subTest(within_file=within_file, mode=mode, seed=seed):
+                            run = subprocess.run(
+                                [sys.executable, '-m', 'aether', str(root),
+                                 '--issue', ' '.join(words), '--mode', mode,
+                                 '--limit', '1' if within_file else '2'],
+                                env={**os.environ, 'PYTHONHASHSEED': str(seed)},
+                                check=True, capture_output=True, text=True, timeout=10)
+                            outputs.append(run.stdout)
+                            rows = json.loads(run.stdout)['evidence']
+                            if within_file:
+                                self.assertEqual((rows[0]['path'], rows[0]['start_line']), ('both.py', 1))
+                            else:
+                                self.assertEqual([row['path'] for row in rows], ['a.py', 'b.py'])
+                    self.assertTrue(all(output == outputs[0] for output in outputs),
+                                    f'non-deterministic CLI output: {mode}, within_file={within_file}')
 
     def test_invalid_limit_uses_cli_error(self):
         result = subprocess.run([sys.executable, '-m', 'aether', 'examples/sample',
