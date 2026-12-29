@@ -54,6 +54,60 @@ class SnapshotErrorsTest(unittest.TestCase):
                     snapshot(root)
                 self.assertEqual(error.exception.filename, str(disappearing))
 
+    @unittest.skipUnless(os.name == 'posix', 'requires POSIX symlink and FIFO support')
+    def test_snapshot_rejects_file_replacement_after_lstat(self):
+        # Real temporary filesystem entries, deterministic replacement at the
+        # lstat/open boundary. Isolate the FIFO case so a regression cannot hang
+        # the test runner or require a writer to unblock it.
+        script = r"""
+import os
+from pathlib import Path
+import sys
+from unittest.mock import patch
+from aether.__main__ import main
+from aether.provenance import main as verify
+
+root, replacement, entrypoint = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+path = root / 'item.py'
+original_lstat = Path.lstat
+
+def replace_after_stat(self, *args, **kwargs):
+    metadata = original_lstat(self, *args, **kwargs)
+    if self == path:
+        path.rename(root / 'original.txt')
+        if replacement == 'symlink':
+            path.symlink_to(root.parent / 'outside.py')
+        elif replacement == 'fifo':
+            os.mkfifo(path)
+        elif replacement == 'regular':
+            path.write_bytes((root / 'original.txt').read_bytes())
+    return metadata
+
+with patch.object(Path, 'lstat', replace_after_stat):
+    if entrypoint == 'plan':
+        main([str(root), '--issue', 'shipping'])
+    else:
+        verify([str(root), str(root.parent / 'plan.json'), '--issue', 'shipping'])
+"""
+        for entrypoint in ('plan', 'verify'):
+            for replacement in ('symlink', 'fifo', 'regular'):
+                with self.subTest(entrypoint=entrypoint, replacement=replacement), TemporaryDirectory() as directory:
+                    base = Path(directory)
+                    root = base / 'source'
+                    root.mkdir()
+                    original = 'def shipping_original(): return 1\n'
+                    (root / 'item.py').write_text(original)
+                    (base / 'outside.py').write_text(original)
+                    result = subprocess.run([sys.executable, '-m', 'aether', str(root),
+                                             '--issue', 'shipping'], check=True,
+                                            capture_output=True, text=True)
+                    (base / 'plan.json').write_text(result.stdout)
+                    proc = subprocess.run([sys.executable, '-c', script, str(root), replacement, entrypoint],
+                                          capture_output=True, text=True, timeout=5)
+                    self.assertEqual(proc.returncode, 2, proc.stdout)
+                    self.assertEqual(proc.stdout, '')
+                    self.assertIn('item.py', proc.stderr)
+
     @unittest.skipUnless(os.name == 'posix', 'requires POSIX special files')
     def test_nonregular_python_entries_still_excluded(self):
         with TemporaryDirectory() as directory:
