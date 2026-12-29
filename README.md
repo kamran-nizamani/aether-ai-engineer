@@ -54,7 +54,12 @@ fix does not recompute the archived held-out benchmark or validate ranking quali
 A legitimate abstention can verify with zero citations. If a non-excluded
 source directory cannot be enumerated or a listed Python path disappears or
 cannot be inspected, both commands fail with exit code 2 instead of reporting
-a partial snapshot as successful. Use stable local source while scanning.
+a partial snapshot as successful. The reader also compares the opened file's
+identity and type with its enumerated metadata before reading. On POSIX it
+uses no-follow/nonblocking open flags where available, rejecting a last-path
+component swapped to a symlink, FIFO, or different file. This is not a
+race-proof directory traversal or immutable snapshot: use stable local source
+while scanning.
 
 ### JSON result contract
 
