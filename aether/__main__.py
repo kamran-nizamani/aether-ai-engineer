@@ -27,6 +27,26 @@ def terms(text):
     return set(re.findall(r'[a-z0-9]{2,}', text.lower())) - STOP
 
 
+def read_snapshot_file(path, metadata):
+    """Validate the opened descriptor before reading enumerated source bytes."""
+    def open_regular(name, flags):
+        # On POSIX, reject a final-component symlink and avoid blocking if a
+        # regular file was replaced by a FIFO between lstat and open.
+        flags |= getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
+        fd = os.open(name, flags)
+        try:
+            opened = os.fstat(fd)
+            if not stat.S_ISREG(opened.st_mode) or not os.path.samestat(metadata, opened):
+                raise ValueError(f'Python file changed before reading: {path}')
+            return fd
+        except BaseException:
+            os.close(fd)
+            raise
+
+    with open(path, 'rb', opener=open_regular) as handle:
+        return handle.read(MAX_BYTES + 1)
+
+
 def snapshot(root):
     """Read regular Python files only. Never import repository modules."""
     files = []
@@ -54,8 +74,7 @@ def snapshot(root):
                 raise ValueError('Source snapshot exceeds 1,000 Python files')
             if metadata.st_size > MAX_BYTES:
                 raise ValueError(f'Python file exceeds size limit: {path.relative_to(root)}')
-            with path.open('rb') as handle:
-                raw = handle.read(MAX_BYTES + 1)
+            raw = read_snapshot_file(path, metadata)
             if len(raw) > MAX_BYTES:
                 raise ValueError(f'Python file exceeds size limit: {path.relative_to(root)}')
             total_bytes += len(raw)
