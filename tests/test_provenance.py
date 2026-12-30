@@ -159,6 +159,53 @@ class ProvenanceTest(unittest.TestCase):
                 self.assertIn('regular file', proc.stderr)
                 self.assertNotIn('Traceback', proc.stderr)
 
+    @unittest.skipUnless(os.name == 'posix', 'requires POSIX special files')
+    def test_result_replacement_after_stat_is_not_verified_or_blocking(self):
+        # Replace a real result at the exact stat/open boundary. Preserve
+        # identical bytes in regular/symlink cases to isolate file identity.
+        script = r"""
+import os
+from pathlib import Path
+import sys
+from unittest.mock import patch
+from aether.provenance import main
+
+root, path, replacement = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
+original_stat = Path.stat
+changed = False
+
+def swap_after_stat(self, *args, **kwargs):
+    global changed
+    metadata = original_stat(self, *args, **kwargs)
+    if self == path and not changed:
+        changed = True
+        backup = path.with_suffix('.saved')
+        path.rename(backup)
+        if replacement == 'fifo':
+            os.mkfifo(path)
+        elif replacement == 'regular':
+            path.write_bytes(backup.read_bytes())
+        else:
+            another = root / 'alternate.json'
+            another.write_bytes(backup.read_bytes())
+            path.symlink_to(another)
+    return metadata
+
+with patch.object(Path, 'stat', swap_after_stat):
+    main([str(root), str(path), '--issue', sys.argv[4]])
+"""
+        for replacement in ('regular', 'symlink', 'fifo'):
+            with self.subTest(replacement=replacement), TemporaryDirectory() as temp:
+                path = Path(temp) / 'result.json'
+                path.write_text(json.dumps(self.result))
+                proc = subprocess.run([sys.executable, '-c', script, str(self.root),
+                                       str(path), replacement, self.issue],
+                                      capture_output=True, text=True, timeout=3)
+                self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
+                self.assertEqual(proc.stdout, '')
+                self.assertIn('result file changed', proc.stderr)
+                self.assertNotIn('Traceback', proc.stderr)
+
     @unittest.skipUnless(os.name == 'posix', 'requires POSIX symbolic links')
     def test_cli_accepts_symlink_to_regular_result(self):
         result = self.root / 'result.json'
