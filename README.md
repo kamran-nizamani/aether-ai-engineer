@@ -30,6 +30,13 @@ specific source line when the selected symbol is too broad. See the
 [development-only comparison](docs/selective-evaluation.md#less-strict-anchor-rule)
 before using either flag as an evidence filter.
 
+The [archived repository-disjoint holdout v1 result](docs/holdout-result-v1.md)
+failed the release gate: anchored hybrid retained 11/12 of the same baseline
+top-five hits but reviewed 5/12 negatives (the preregistered cap was 3/12).
+Keep both filters experimental and the default unchanged. CI now checks the
+archived case labels and gate output without reranking the seen holdout; a
+changed ranker needs a fresh frozen holdout for any new acceptance claim.
+
 ### Verify source citations offline
 
 ```sh
