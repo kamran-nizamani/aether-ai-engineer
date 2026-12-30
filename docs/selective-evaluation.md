@@ -66,5 +66,7 @@ python evaluation/selective.py DEV_SNAPSHOTS --set first --include-anchored
 python evaluation/selective.py DEV_SNAPSHOTS --set second --include-anchored
 ```
 
-This does not read or score the frozen final holdout. No acceptance claim or
-default change is warranted until independent scoring.
+This command does not read or score the frozen final holdout. The separate
+[single archived holdout result](holdout-result-v1.md) failed acceptance on
+negative reviews despite passing retention. Keep the default unchanged and
+do not use the now-seen holdout to tune another filter.
