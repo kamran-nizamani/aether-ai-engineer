@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import math
+import os
 import stat
 from pathlib import Path
 
@@ -132,6 +133,29 @@ def load_result(data):
     return result
 
 
+def read_result_file(path):
+    """Bound a read to the regular result descriptor that was checked."""
+    # Stable symlinks to regular files are supported; stat follows them.
+    metadata = path.stat()
+    if not stat.S_ISREG(metadata.st_mode):
+        raise ValueError('result must be a regular file')
+
+    def open_regular(name, flags):
+        # A concurrent replacement with a FIFO must not block the verifier.
+        fd = os.open(name, flags | getattr(os, 'O_NONBLOCK', 0))
+        try:
+            opened = os.fstat(fd)
+            if not stat.S_ISREG(opened.st_mode) or not os.path.samestat(metadata, opened):
+                raise ValueError('result file changed before reading')
+            return fd
+        except BaseException:
+            os.close(fd)
+            raise
+
+    with open(path, 'rb', opener=open_regular) as handle:
+        return handle.read(MAX_RESULT_BYTES + 1)
+
+
 def main(argv=None):
     from aether.__main__ import snapshot, terms
 
@@ -145,12 +169,7 @@ def main(argv=None):
     if not args.issue.strip() or len(args.issue) > 16_000:
         parser.error('issue must contain between 1 and 16,000 characters')
     try:
-        # A FIFO can block before the bounded read starts. Only accept a
-        # regular result file (including a symlink to a regular file).
-        if not stat.S_ISREG(args.result.stat().st_mode):
-            raise ValueError('result must be a regular file')
-        with args.result.open('rb') as handle:
-            data = handle.read(MAX_RESULT_BYTES + 1)
+        data = read_result_file(args.result)
         if len(data) > MAX_RESULT_BYTES:
             raise ValueError('result exceeds 1 MiB')
         result = load_result(data)
