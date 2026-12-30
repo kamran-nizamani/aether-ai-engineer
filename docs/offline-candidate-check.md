@@ -16,7 +16,7 @@ Python path, not a system-level sandbox. The target source was not run.
 | Bounded resource check | 27 expected outcomes on the same Aether package bytes; see [report](resource-limits.md) |
 
 The synthetic ranking values check the existing demonstration only; they
-are not evidence of real-world quality. The [final holdout](holdout-v1.md)
-was not scored. The anchored filter remains opt-in, and the preregistered
-acceptance thresholds are unchanged. Clean-checkout verification is not
-release approval; a final gate run and outcome report are still required.
+are not evidence of real-world quality. This candidate check did not score the [final holdout](holdout-v1.md).
+The separate [archived final gate result](holdout-result-v1.md) subsequently
+failed; the anchored filter remains opt-in and the preregistered thresholds
+are unchanged. Neither this check nor the archived result is release approval.
