@@ -133,6 +133,14 @@ def load_result(data):
     return result
 
 
+def same_file_revision(expected, observed):
+    """Compare observable identity, type, size and write metadata."""
+    return (stat.S_ISREG(observed.st_mode)
+            and os.path.samestat(expected, observed)
+            and (expected.st_size, expected.st_mtime_ns, expected.st_ctime_ns)
+            == (observed.st_size, observed.st_mtime_ns, observed.st_ctime_ns))
+
+
 def read_result_file(path):
     """Bound a read to the regular result descriptor that was checked."""
     # Stable symlinks to regular files are supported; stat follows them.
@@ -145,7 +153,7 @@ def read_result_file(path):
         fd = os.open(name, flags | getattr(os, 'O_NONBLOCK', 0))
         try:
             opened = os.fstat(fd)
-            if not stat.S_ISREG(opened.st_mode) or not os.path.samestat(metadata, opened):
+            if not same_file_revision(metadata, opened):
                 raise ValueError('result file changed before reading')
             return fd
         except BaseException:
@@ -153,7 +161,10 @@ def read_result_file(path):
             raise
 
     with open(path, 'rb', opener=open_regular) as handle:
-        return handle.read(MAX_RESULT_BYTES + 1)
+        data = handle.read(MAX_RESULT_BYTES + 1)
+        if not same_file_revision(metadata, os.fstat(handle.fileno())):
+            raise ValueError('result file changed while reading')
+        return data
 
 
 def main(argv=None):
