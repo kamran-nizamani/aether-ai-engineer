@@ -108,6 +108,82 @@ with patch.object(Path, 'lstat', replace_after_stat):
                     self.assertEqual(proc.stdout, '')
                     self.assertIn('item.py', proc.stderr)
 
+    def test_in_place_source_write_before_or_during_read_rejects_snapshot(self):
+        # Preserve the inode and length. Mutation after read leaves the
+        # returned bytes stale even though the actual source has changed.
+        script = r"""
+import builtins
+import os
+from pathlib import Path
+import sys
+from unittest.mock import patch
+from aether.__main__ import main
+from aether.provenance import main as verify
+
+root, phase, entrypoint = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+path = root / 'item.py'
+original_open = builtins.open
+changed = False
+
+def mutate():
+    global changed
+    if changed:
+        return
+    changed = True
+    before = path.stat()
+    with original_open(path, 'r+b') as handle:
+        data = handle.read().replace(b'return 1', b'return 2')
+        handle.seek(0)
+        handle.write(data)
+    os.utime(path, ns=(before.st_atime_ns, before.st_mtime_ns + 1000000000))
+
+class Reader:
+    def __init__(self, handle):
+        self.handle = handle
+    def __enter__(self):
+        return self
+    def __exit__(self, *args):
+        self.handle.close()
+    def fileno(self):
+        return self.handle.fileno()
+    def read(self, size):
+        data = self.handle.read(size)
+        mutate()
+        return data
+
+def wrapped_open(name, *args, **kwargs):
+    if Path(name) == path and kwargs.get('opener'):
+        if phase == 'before':
+            mutate()
+        handle = original_open(name, *args, **kwargs)
+        return Reader(handle) if phase == 'during' else handle
+    return original_open(name, *args, **kwargs)
+
+with patch('builtins.open', wrapped_open):
+    if entrypoint == 'plan':
+        main([str(root), '--issue', 'shipping'])
+    else:
+        verify([str(root), str(root.parent / 'plan.json'), '--issue', 'shipping'])
+"""
+        # Before-read mutations make an old result fail its digest anyway;
+        # the during-read mutation used to pass even that provenance check.
+        for phase, entrypoint in (('before', 'plan'), ('during', 'plan'), ('during', 'verify')):
+            with self.subTest(phase=phase, entrypoint=entrypoint), TemporaryDirectory() as directory:
+                base = Path(directory)
+                root = base / 'source'
+                root.mkdir()
+                (root / 'item.py').write_text('def shipping(): return 1\n')
+                issued = subprocess.run([sys.executable, '-m', 'aether', str(root),
+                                         '--issue', 'shipping'], check=True,
+                                        capture_output=True, text=True)
+                (base / 'plan.json').write_text(issued.stdout)
+                proc = subprocess.run([sys.executable, '-c', script, str(root), phase, entrypoint],
+                                      capture_output=True, text=True, timeout=5)
+                self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
+                self.assertIn('file changed', proc.stderr)
+                self.assertEqual(proc.stdout, '')
+                self.assertNotIn('Traceback', proc.stderr)
+
     @unittest.skipUnless(os.name == 'posix', 'requires POSIX special files')
     def test_nonregular_python_entries_still_excluded(self):
         with TemporaryDirectory() as directory:
