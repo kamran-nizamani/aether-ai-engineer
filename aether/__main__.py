@@ -14,7 +14,7 @@ from collections import Counter
 
 from aether.contract import SCHEMA_VERSION
 from aether.explicit import requested_flags, option_anchors
-from aether.provenance import cite, snapshot_digest, source_lines
+from aether.provenance import cite, same_file_revision, snapshot_digest, source_lines
 
 SKIP = {'.git', '.venv', '__pycache__', 'node_modules', 'build', 'dist'}
 STOP = set('a an and are as at be by can for from have i in is it of on or should the to was when will with'.split())
@@ -36,7 +36,7 @@ def read_snapshot_file(path, metadata):
         fd = os.open(name, flags)
         try:
             opened = os.fstat(fd)
-            if not stat.S_ISREG(opened.st_mode) or not os.path.samestat(metadata, opened):
+            if not same_file_revision(metadata, opened):
                 raise ValueError(f'Python file changed before reading: {path}')
             return fd
         except BaseException:
@@ -44,7 +44,10 @@ def read_snapshot_file(path, metadata):
             raise
 
     with open(path, 'rb', opener=open_regular) as handle:
-        return handle.read(MAX_BYTES + 1)
+        data = handle.read(MAX_BYTES + 1)
+        if not same_file_revision(metadata, os.fstat(handle.fileno())):
+            raise ValueError(f'Python file changed while reading: {path}')
+        return data
 
 
 def snapshot(root):
