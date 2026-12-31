@@ -206,6 +206,54 @@ with patch.object(Path, 'stat', swap_after_stat):
                 self.assertIn('result file changed', proc.stderr)
                 self.assertNotIn('Traceback', proc.stderr)
 
+    def test_result_in_place_write_during_read_is_not_verified(self):
+        # Real bytes change after the read but before the descriptor closes.
+        script = r"""
+import builtins
+import os
+from pathlib import Path
+import sys
+from unittest.mock import patch
+from aether.provenance import main
+
+path = Path(sys.argv[2])
+original_open = builtins.open
+
+class Reader:
+    def __init__(self, handle):
+        self.handle = handle
+    def __enter__(self):
+        return self
+    def __exit__(self, *args):
+        self.handle.close()
+    def fileno(self):
+        return self.handle.fileno()
+    def read(self, size):
+        data = self.handle.read(size)
+        before = path.stat()
+        with original_open(path, 'r+b') as writer:
+            writer.write(data.replace(b'"review"', b'"xxxxxx"'))
+        os.utime(path, ns=(before.st_atime_ns, before.st_mtime_ns + 1000000000))
+        return data
+
+def wrapped_open(name, *args, **kwargs):
+    handle = original_open(name, *args, **kwargs)
+    return Reader(handle) if Path(name) == path and kwargs.get('opener') else handle
+
+with patch('builtins.open', wrapped_open):
+    main(sys.argv[1:])
+"""
+        with TemporaryDirectory() as directory:
+            result = Path(directory) / 'result.json'
+            result.write_text(json.dumps(self.result))
+            proc = subprocess.run([sys.executable, '-c', script, str(self.root),
+                                   str(result), '--issue', self.issue],
+                                  capture_output=True, text=True, timeout=5)
+            self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
+            self.assertIn('result file changed', proc.stderr)
+            self.assertEqual(proc.stdout, '')
+            self.assertNotIn('Traceback', proc.stderr)
+
     @unittest.skipUnless(os.name == 'posix', 'requires POSIX symbolic links')
     def test_cli_accepts_symlink_to_regular_result(self):
         result = self.root / 'result.json'
