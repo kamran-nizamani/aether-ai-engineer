@@ -62,11 +62,13 @@ A legitimate abstention can verify with zero citations. If a non-excluded
 source directory cannot be enumerated or a listed Python path disappears or
 cannot be inspected, both commands fail with exit code 2 instead of reporting
 a partial snapshot as successful. The reader also compares the opened file's
-identity and type with its enumerated metadata before reading. On POSIX it
-uses no-follow/nonblocking open flags where available, rejecting a last-path
-component swapped to a symlink, FIFO, or different file. This is not a
-race-proof directory traversal or immutable snapshot: use stable local source
-while scanning.
+identity, type, size and available modification/change timestamps with its
+enumerated metadata before and after the bounded read. This rejects observable
+in-place changes as well as replacements. On POSIX it uses no-follow/nonblocking
+open flags where available, rejecting a last-path component swapped to a symlink,
+FIFO, or different file. These checks cannot detect all writes on every filesystem
+or changes after the final check; use stable local source while scanning. They
+do not make directory traversal race-proof or the snapshot immutable.
 
 ### JSON result contract
 
@@ -79,10 +81,11 @@ JSON result. Required fields are `snapshot_sha256`, `mode`, `status`,
 are allowed; version 1 will keep its required fields and types. The verifier
 rejects unversioned/malformed or unsupported results with CLI exit code 2.
 Pass a stable local regular result file (a symlink to a regular file is allowed).
-The verifier checks the opened descriptor is regular and matches the file
-identity checked before opening; on POSIX a raced FIFO does not block the
-bounded read. Named pipes and other nonregular paths are rejected. This
-is not a race-proof guarantee and does not prevent concurrent edits to the same inode.
+The verifier checks the opened descriptor against its earlier identity, type,
+size and available modification/change timestamps before and after the bounded
+read. On POSIX a raced FIFO does not block the reader. Named pipes and other
+nonregular paths are rejected. Observable in-place writes are rejected, but
+concurrent changes are not universally detectable; keep result files stable.
 Result JSON must be at most 1 MiB and 64 levels deep (root at level 0),
 with unique object keys and finite floating-point numbers, including optional
 fields. Non-finite values and excessive nesting are rejected;
