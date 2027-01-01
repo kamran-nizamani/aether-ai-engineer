@@ -255,6 +255,64 @@ with patch('builtins.open', wrapped_open):
             self.assertNotIn('Traceback', proc.stderr)
 
     @unittest.skipUnless(os.name == 'posix', 'requires POSIX symbolic links')
+    def test_result_alias_change_during_read_is_not_verified(self):
+        # The opened target itself is unchanged; the selected path is not.
+        # Use actual symlink operations at a deterministic read boundary.
+        script = r"""
+import builtins
+from pathlib import Path
+import sys
+from unittest.mock import patch
+from aether.provenance import main
+
+root, path, replacement, issue = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], sys.argv[4]
+original_open = builtins.open
+
+class Reader:
+    def __init__(self, handle):
+        self.handle = handle
+    def __enter__(self):
+        return self
+    def __exit__(self, *args):
+        self.handle.close()
+    def fileno(self):
+        return self.handle.fileno()
+    def read(self, size):
+        data = self.handle.read(size)
+        path.unlink()
+        if replacement != 'missing':
+            path.symlink_to(path.parent / replacement)
+        return data
+
+def wrapped_open(name, *args, **kwargs):
+    handle = original_open(name, *args, **kwargs)
+    return Reader(handle) if Path(name) == path and kwargs.get('opener') else handle
+
+with patch('builtins.open', wrapped_open):
+    main([str(root), str(path), '--issue', issue])
+"""
+        for replacement in ('different.json', 'invalid.json', 'missing', 'original.json'):
+            with self.subTest(replacement=replacement), TemporaryDirectory() as directory:
+                base = Path(directory)
+                original = base / 'original.json'
+                original.write_text(json.dumps(self.result))
+                (base / 'different.json').write_bytes(original.read_bytes())
+                (base / 'invalid.json').write_text('{}')
+                alias = base / 'alias.json'
+                alias.symlink_to(original)
+                proc = subprocess.run([sys.executable, '-c', script, str(self.root),
+                                       str(alias), replacement, self.issue],
+                                      capture_output=True, text=True, timeout=5)
+                if replacement == 'original.json':
+                    self.assertEqual(proc.returncode, 0, proc.stderr)
+                    self.assertEqual(json.loads(proc.stdout), {'status': 'verified', 'citations': 1})
+                else:
+                    self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
+                    self.assertIn('result path changed', proc.stderr)
+                    self.assertEqual(proc.stdout, '')
+                    self.assertNotIn('Traceback', proc.stderr)
+
+    @unittest.skipUnless(os.name == 'posix', 'requires POSIX symbolic links')
     def test_cli_accepts_symlink_to_regular_result(self):
         result = self.root / 'result.json'
         result.write_text(json.dumps(self.result))
