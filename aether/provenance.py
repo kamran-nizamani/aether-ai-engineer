@@ -164,6 +164,15 @@ def read_result_file(path):
         data = handle.read(MAX_RESULT_BYTES + 1)
         if not same_file_revision(metadata, os.fstat(handle.fileno())):
             raise ValueError('result file changed while reading')
+        # The descriptor may still be stable even if a result symlink was
+        # redirected or removed. Follow the selected path once more without
+        # opening it; reject an observable change to its target.
+        try:
+            current = path.stat()
+        except OSError as exc:
+            raise ValueError('result path changed while reading') from exc
+        if not same_file_revision(metadata, current):
+            raise ValueError('result path changed while reading')
         return data
 
 
