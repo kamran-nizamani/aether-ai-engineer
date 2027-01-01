@@ -33,14 +33,14 @@ these errors from a successful abstention.
   citation may establish only that the text exists.
 - Synonyms, vague descriptions, dynamic dispatch or missing modules can hide
   relevant code. Only eligible local Python files contribute evidence.
-- Experimental filters can drop real matches. The anchored rule retained 11
-  of 15 of the same baseline hits across the old development sets, below
-  the preregistered 80% threshold, despite fewer reviews on unrelated cases.
-  It remains opt-in and neither development result nor this walkthrough is
-  a final held-out evaluation.
+- Experimental filters can drop real matches. The later anchored rule retained
+  12 of 15 of the same baseline hits across reused development sets. The
+  separate [archived holdout](holdout-result-v1.md) retained 11/12 but failed
+  the negative-review gate (5/12, cap 3/12). It remains experimental;
+  this walkthrough is not an independent retrieval evaluation.
 - A file-count, per-file size, or aggregate-size violation is a rejected
   input, not a negative prediction. See the
   [bounded-input benchmark](resource-limits.md) for exact boundary tests.
 
 See the [release criteria](acceptance.md) and [frozen corpus](holdout-v1.md)
-before making any final performance claim.
+and its archived result before interpreting experimental modes.

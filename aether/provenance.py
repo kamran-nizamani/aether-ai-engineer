@@ -5,6 +5,8 @@ import hashlib
 import io
 import json
 import math
+import os
+import stat
 from pathlib import Path
 
 from aether.contract import validate_result
@@ -131,6 +133,49 @@ def load_result(data):
     return result
 
 
+def same_file_revision(expected, observed):
+    """Compare observable identity, type, size and write metadata."""
+    return (stat.S_ISREG(observed.st_mode)
+            and os.path.samestat(expected, observed)
+            and (expected.st_size, expected.st_mtime_ns, expected.st_ctime_ns)
+            == (observed.st_size, observed.st_mtime_ns, observed.st_ctime_ns))
+
+
+def read_result_file(path):
+    """Bound a read to the regular result descriptor that was checked."""
+    # Stable symlinks to regular files are supported; stat follows them.
+    metadata = path.stat()
+    if not stat.S_ISREG(metadata.st_mode):
+        raise ValueError('result must be a regular file')
+
+    def open_regular(name, flags):
+        # A concurrent replacement with a FIFO must not block the verifier.
+        fd = os.open(name, flags | getattr(os, 'O_NONBLOCK', 0))
+        try:
+            opened = os.fstat(fd)
+            if not same_file_revision(metadata, opened):
+                raise ValueError('result file changed before reading')
+            return fd
+        except BaseException:
+            os.close(fd)
+            raise
+
+    with open(path, 'rb', opener=open_regular) as handle:
+        data = handle.read(MAX_RESULT_BYTES + 1)
+        if not same_file_revision(metadata, os.fstat(handle.fileno())):
+            raise ValueError('result file changed while reading')
+        # The descriptor may still be stable even if a result symlink was
+        # redirected or removed. Follow the selected path once more without
+        # opening it; reject an observable change to its target.
+        try:
+            current = path.stat()
+        except OSError as exc:
+            raise ValueError('result path changed while reading') from exc
+        if not same_file_revision(metadata, current):
+            raise ValueError('result path changed while reading')
+        return data
+
+
 def main(argv=None):
     from aether.__main__ import snapshot, terms
 
@@ -144,8 +189,7 @@ def main(argv=None):
     if not args.issue.strip() or len(args.issue) > 16_000:
         parser.error('issue must contain between 1 and 16,000 characters')
     try:
-        with args.result.open('rb') as handle:
-            data = handle.read(MAX_RESULT_BYTES + 1)
+        data = read_result_file(args.result)
         if len(data) > MAX_RESULT_BYTES:
             raise ValueError('result exceeds 1 MiB')
         result = load_result(data)

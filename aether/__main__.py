@@ -4,15 +4,17 @@ import ast
 import hashlib
 import io
 import json
+import math
 import os
 from pathlib import Path
 import re
+import stat
 import tokenize
 from collections import Counter
 
 from aether.contract import SCHEMA_VERSION
 from aether.explicit import requested_flags, option_anchors
-from aether.provenance import cite, snapshot_digest, source_lines
+from aether.provenance import cite, same_file_revision, snapshot_digest, source_lines
 
 SKIP = {'.git', '.venv', '__pycache__', 'node_modules', 'build', 'dist'}
 STOP = set('a an and are as at be by can for from have i in is it of on or should the to was when will with'.split())
@@ -23,6 +25,29 @@ MAX_SNAPSHOT_BYTES = 32 * 1024 * 1024
 def terms(text):
     text = re.sub(r'([a-z0-9])([A-Z])', r'\1 \2', text)
     return set(re.findall(r'[a-z0-9]{2,}', text.lower())) - STOP
+
+
+def read_snapshot_file(path, metadata):
+    """Validate the opened descriptor before reading enumerated source bytes."""
+    def open_regular(name, flags):
+        # On POSIX, reject a final-component symlink and avoid blocking if a
+        # regular file was replaced by a FIFO between lstat and open.
+        flags |= getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
+        fd = os.open(name, flags)
+        try:
+            opened = os.fstat(fd)
+            if not same_file_revision(metadata, opened):
+                raise ValueError(f'Python file changed before reading: {path}')
+            return fd
+        except BaseException:
+            os.close(fd)
+            raise
+
+    with open(path, 'rb', opener=open_regular) as handle:
+        data = handle.read(MAX_BYTES + 1)
+        if not same_file_revision(metadata, os.fstat(handle.fileno())):
+            raise ValueError(f'Python file changed while reading: {path}')
+        return data
 
 
 def snapshot(root):
@@ -40,14 +65,19 @@ def snapshot(root):
                          and not (Path(base) / d).is_symlink())
         for name in sorted(names):
             path = Path(base) / name
-            if not name.endswith('.py') or path.is_symlink() or not path.is_file():
+            if not name.endswith('.py'):
+                continue
+            # An enumerated Python path that disappears or cannot be stat'ed
+            # is a snapshot failure, not a non-file to silently skip. lstat
+            # excludes symlinks and other nonregular files without following them.
+            metadata = path.lstat()
+            if not stat.S_ISREG(metadata.st_mode):
                 continue
             if len(files) >= MAX_FILES:
                 raise ValueError('Source snapshot exceeds 1,000 Python files')
-            if path.stat().st_size > MAX_BYTES:
+            if metadata.st_size > MAX_BYTES:
                 raise ValueError(f'Python file exceeds size limit: {path.relative_to(root)}')
-            with path.open('rb') as handle:
-                raw = handle.read(MAX_BYTES + 1)
+            raw = read_snapshot_file(path, metadata)
             if len(raw) > MAX_BYTES:
                 raise ValueError(f'Python file exceeds size limit: {path.relative_to(root)}')
             total_bytes += len(raw)
@@ -91,7 +121,9 @@ def plan(root, issue, mode='hybrid', limit=5, *, selective=False, anchored=False
         if not matches:
             continue
         lines = source_lines(source)
-        anchors = [(sum(1 / frequencies[t] for t in terms(line) & matches), i)
+        # Positive inverse-frequency weights can round differently in ordinary
+        # set-order sum (notably Python 3.11), defeating explicit tie-breaks.
+        anchors = [(math.fsum(1 / frequencies[t] for t in terms(line) & matches), i)
                    for i, line in enumerate(lines, start=1)]
         best_score, line = max(anchors, key=lambda x: (x[0], -x[1]), default=(0, 1))
         if not best_score:
@@ -109,7 +141,7 @@ def plan(root, issue, mode='hybrid', limit=5, *, selective=False, anchored=False
                     exact = option_anchors(tree, flags)
                 for node in ast.walk(tree):
                     if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-                        score = sum(1 / frequencies[t] for t in terms(node.name) & matches)
+                        score = math.fsum(1 / frequencies[t] for t in terms(node.name) & matches)
                         if score and node.end_lineno:
                             candidates.append((score, -node.lineno, node))
             if candidates:
@@ -134,7 +166,7 @@ def plan(root, issue, mode='hybrid', limit=5, *, selective=False, anchored=False
             else:
                 filtered_count += 1
                 continue
-        score = sum(1 / frequencies[t] for t in matches) + 2 * bonus
+        score = math.fsum(1 / frequencies[t] for t in matches) + 2 * bonus
         ranked.append((score, {'path': path, 'start_line': line, 'end_line': end,
                                'symbol': symbol, 'matched_terms': sorted(matches)}))
     evidence = [item for _, item in sorted(ranked, key=lambda row: (-row[0], row[1]['path']))[:limit]]

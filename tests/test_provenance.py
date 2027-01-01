@@ -1,6 +1,7 @@
 import copy
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -140,6 +141,186 @@ class ProvenanceTest(unittest.TestCase):
         # Valid forward-compatible extension fields still verify.
         result_file.write_text(base + ', "extension": {"score": 0.125, "items": [1, null]}}')
         proc = subprocess.run(command, check=True, capture_output=True, text=True)
+        self.assertEqual(json.loads(proc.stdout), {'status': 'verified', 'citations': 1})
+
+    @unittest.skipUnless(hasattr(os, 'mkfifo'), 'requires POSIX named pipes')
+    def test_cli_rejects_named_pipe_results_without_waiting_for_a_writer(self):
+        pipe = self.root / 'result.pipe'
+        os.mkfifo(pipe)
+        alias = self.root / 'alias.json'
+        alias.symlink_to(pipe)
+        for target in (pipe, alias, self.root):
+            with self.subTest(target=target.name):
+                command = [sys.executable, '-m', 'aether.provenance', str(self.root),
+                           str(target), '--issue', self.issue]
+                proc = subprocess.run(command, capture_output=True, text=True, timeout=3)
+                self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
+                self.assertEqual(proc.stdout, '')
+                self.assertIn('regular file', proc.stderr)
+                self.assertNotIn('Traceback', proc.stderr)
+
+    @unittest.skipUnless(os.name == 'posix', 'requires POSIX special files')
+    def test_result_replacement_after_stat_is_not_verified_or_blocking(self):
+        # Replace a real result at the exact stat/open boundary. Preserve
+        # identical bytes in regular/symlink cases to isolate file identity.
+        script = r"""
+import os
+from pathlib import Path
+import sys
+from unittest.mock import patch
+from aether.provenance import main
+
+root, path, replacement = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
+original_stat = Path.stat
+changed = False
+
+def swap_after_stat(self, *args, **kwargs):
+    global changed
+    metadata = original_stat(self, *args, **kwargs)
+    if self == path and not changed:
+        changed = True
+        backup = path.with_suffix('.saved')
+        path.rename(backup)
+        if replacement == 'fifo':
+            os.mkfifo(path)
+        elif replacement == 'regular':
+            path.write_bytes(backup.read_bytes())
+        else:
+            another = root / 'alternate.json'
+            another.write_bytes(backup.read_bytes())
+            path.symlink_to(another)
+    return metadata
+
+with patch.object(Path, 'stat', swap_after_stat):
+    main([str(root), str(path), '--issue', sys.argv[4]])
+"""
+        for replacement in ('regular', 'symlink', 'fifo'):
+            with self.subTest(replacement=replacement), TemporaryDirectory() as temp:
+                path = Path(temp) / 'result.json'
+                path.write_text(json.dumps(self.result))
+                proc = subprocess.run([sys.executable, '-c', script, str(self.root),
+                                       str(path), replacement, self.issue],
+                                      capture_output=True, text=True, timeout=3)
+                self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
+                self.assertEqual(proc.stdout, '')
+                self.assertIn('result file changed', proc.stderr)
+                self.assertNotIn('Traceback', proc.stderr)
+
+    def test_result_in_place_write_during_read_is_not_verified(self):
+        # Real bytes change after the read but before the descriptor closes.
+        script = r"""
+import builtins
+import os
+from pathlib import Path
+import sys
+from unittest.mock import patch
+from aether.provenance import main
+
+path = Path(sys.argv[2])
+original_open = builtins.open
+
+class Reader:
+    def __init__(self, handle):
+        self.handle = handle
+    def __enter__(self):
+        return self
+    def __exit__(self, *args):
+        self.handle.close()
+    def fileno(self):
+        return self.handle.fileno()
+    def read(self, size):
+        data = self.handle.read(size)
+        before = path.stat()
+        with original_open(path, 'r+b') as writer:
+            writer.write(data.replace(b'"review"', b'"xxxxxx"'))
+        os.utime(path, ns=(before.st_atime_ns, before.st_mtime_ns + 1000000000))
+        return data
+
+def wrapped_open(name, *args, **kwargs):
+    handle = original_open(name, *args, **kwargs)
+    return Reader(handle) if Path(name) == path and kwargs.get('opener') else handle
+
+with patch('builtins.open', wrapped_open):
+    main(sys.argv[1:])
+"""
+        with TemporaryDirectory() as directory:
+            result = Path(directory) / 'result.json'
+            result.write_text(json.dumps(self.result))
+            proc = subprocess.run([sys.executable, '-c', script, str(self.root),
+                                   str(result), '--issue', self.issue],
+                                  capture_output=True, text=True, timeout=5)
+            self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
+            self.assertIn('result file changed', proc.stderr)
+            self.assertEqual(proc.stdout, '')
+            self.assertNotIn('Traceback', proc.stderr)
+
+    @unittest.skipUnless(os.name == 'posix', 'requires POSIX symbolic links')
+    def test_result_alias_change_during_read_is_not_verified(self):
+        # The opened target itself is unchanged; the selected path is not.
+        # Use actual symlink operations at a deterministic read boundary.
+        script = r"""
+import builtins
+from pathlib import Path
+import sys
+from unittest.mock import patch
+from aether.provenance import main
+
+root, path, replacement, issue = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], sys.argv[4]
+original_open = builtins.open
+
+class Reader:
+    def __init__(self, handle):
+        self.handle = handle
+    def __enter__(self):
+        return self
+    def __exit__(self, *args):
+        self.handle.close()
+    def fileno(self):
+        return self.handle.fileno()
+    def read(self, size):
+        data = self.handle.read(size)
+        path.unlink()
+        if replacement != 'missing':
+            path.symlink_to(path.parent / replacement)
+        return data
+
+def wrapped_open(name, *args, **kwargs):
+    handle = original_open(name, *args, **kwargs)
+    return Reader(handle) if Path(name) == path and kwargs.get('opener') else handle
+
+with patch('builtins.open', wrapped_open):
+    main([str(root), str(path), '--issue', issue])
+"""
+        for replacement in ('different.json', 'invalid.json', 'missing', 'original.json'):
+            with self.subTest(replacement=replacement), TemporaryDirectory() as directory:
+                base = Path(directory)
+                original = base / 'original.json'
+                original.write_text(json.dumps(self.result))
+                (base / 'different.json').write_bytes(original.read_bytes())
+                (base / 'invalid.json').write_text('{}')
+                alias = base / 'alias.json'
+                alias.symlink_to(original)
+                proc = subprocess.run([sys.executable, '-c', script, str(self.root),
+                                       str(alias), replacement, self.issue],
+                                      capture_output=True, text=True, timeout=5)
+                if replacement == 'original.json':
+                    self.assertEqual(proc.returncode, 0, proc.stderr)
+                    self.assertEqual(json.loads(proc.stdout), {'status': 'verified', 'citations': 1})
+                else:
+                    self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
+                    self.assertIn('result path changed', proc.stderr)
+                    self.assertEqual(proc.stdout, '')
+                    self.assertNotIn('Traceback', proc.stderr)
+
+    @unittest.skipUnless(os.name == 'posix', 'requires POSIX symbolic links')
+    def test_cli_accepts_symlink_to_regular_result(self):
+        result = self.root / 'result.json'
+        result.write_text(json.dumps(self.result))
+        alias = self.root / 'alias.json'
+        alias.symlink_to(result)
+        proc = subprocess.run([sys.executable, '-m', 'aether.provenance', str(self.root),
+                               str(alias), '--issue', self.issue],
+                              check=True, capture_output=True, text=True, timeout=3)
         self.assertEqual(json.loads(proc.stdout), {'status': 'verified', 'citations': 1})
 
     def test_form_feed_is_not_a_python_line_break(self):

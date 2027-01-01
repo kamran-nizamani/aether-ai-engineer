@@ -51,8 +51,23 @@ must be present. Verification is local and does not rank or contact GitHub.
 Preparation is not considered complete until these checks pass. Object IDs
 and bytes were verified; this is not a claim about source commit signatures.
 
-There is no final performance result. This curated corpus is small, mostly
-scientific Python and historical tasks. The 26 positives do not guarantee the
-required minimum of ten baseline hits. If the frozen denominator or later
-gate checks fail, report the failure; do not drop cases, lower thresholds or
-reinterpret this task as an end-to-end bug-fixing benchmark.
+At the freeze, no performance result was available. The subsequent
+[single archived scoring run](holdout-result-v1.md) failed the release gate.
+The manifest and snapshot lock remain unchanged; treat these cases as seen,
+not a fresh holdout for further tuning or acceptance. This curated corpus is
+small, mostly scientific Python and historical tasks. Do not drop cases,
+lower thresholds or reinterpret it as an end-to-end bug-fixing benchmark.
+
+## Archived evidence audit
+
+The public Git history contains the threshold commit b3bae85 and frozen
+manifest and lock at e429168 before the archived report at ba64305. The
+ranker tree at 5448f61 is identical to that at ba64305. The present manifest,
+lock, per-case paths and gate report match those archived Git objects.
+Offline regression tests check the archived file hashes, every case ID and
+label, path-derived review and top-five outcomes, both negative cohorts, and
+exact regeneration of the failing gate report from stored rows. This audit
+does not reconstruct the 28 source snapshots or rerank the 38 cases. The
+protocol's documented local pre-scoring commit eb4fdc8 is not in the fetched
+public branch history, so this does not independently establish the original
+local execution chronology.
