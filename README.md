@@ -83,9 +83,12 @@ rejects unversioned/malformed or unsupported results with CLI exit code 2.
 Pass a stable local regular result file (a symlink to a regular file is allowed).
 The verifier checks the opened descriptor against its earlier identity, type,
 size and available modification/change timestamps before and after the bounded
-read. On POSIX a raced FIFO does not block the reader. Named pipes and other
-nonregular paths are rejected. Observable in-place writes are rejected, but
-concurrent changes are not universally detectable; keep result files stable.
+read. The selected result path is checked again after reading, so a symlink
+redirected to a different target or removed during the read cannot silently
+verify the old target when the change is observable. On POSIX a raced FIFO
+does not block the reader. Named pipes and other nonregular paths are rejected.
+Observable in-place writes are rejected, but transient changes between checks
+and later changes are not universally detectable; keep result files stable.
 Result JSON must be at most 1 MiB and 64 levels deep (root at level 0),
 with unique object keys and finite floating-point numbers, including optional
 fields. Non-finite values and excessive nesting are rejected;
